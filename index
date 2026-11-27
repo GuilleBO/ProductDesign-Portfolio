@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ===== METADATOS BÁSICOS ===== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guillermo Beltrán — Design portfolio</title>
+
+    <!-- ===== FUENTE BARLOW (Google Fonts, licencia abierta) ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== 1. RESET Y BASE TIPOGRÁFICA ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { height: 100%; }
+
+    body {
+      background: #FFFFFF;
+      color: #111111;
+      font-family: "Barlow", Helvetica, Arial, sans-serif;
+      font-size: 25px;
+      line-height: 1.5;
+      overflow: hidden; /* En escritorio la landing ocupa solo la pantalla */
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+    }
+
+    button:focus-visible {
+      outline: 1px solid #111111;
+      outline-offset: 4px;
+    }
+
+    /* ===== 2. RETÍCULA BASE: 4 COLUMNAS IGUALES CON 6px DE SEPARACIÓN ===== */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      column-gap: 6px;
+      height: 100vh;
+      position: relative;
+    }
+
+    /* ===== 3. COLUMNA 1: NAVEGACIÓN (título, lista de proyectos y contacto) ===== */
+    .nav {
+      grid-column: 1 / 2;
+      grid-row: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 32px 24px;
+    }
+
+    /* Título: bloque NO interactivo (no abre panel) */
+    .nav__title {
+      font-weight: 600;
+      max-width: 22ch;
+    }
+
+    /* Bloque central: lista de proyectos */
+    .nav__projects {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nav__projects button:hover,
+    .nav__contact:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Bloque inferior: Contact */
+    .nav__contact {
+      display: inline-block;
+    }
+
+    /* ===== 4. PANEL DERECHO (OCUPA COLUMNAS 2–4) ===== */
+    .panel {
+      grid-column: 2 / 5;
+      grid-row: 1;
+      position: relative;
+      overflow: hidden;
+      background: #FFFFFF;
+      /* Oculto por defecto: fuera de pantalla a la derecha */
+      transform: translateX(104%);
+      visibility: hidden;
+      transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+                  visibility 0.45s;
+    }
+
+    /* Clase que muestra el panel (la añade el JavaScript) */
+    .panel.is-open {
+      transform: translateX(0);
+      visibility: visible;
+    }
+
+    /* Contenedor con scroll interno para el contenido del panel */
+    .panel__scroll {
+      height: 100%;
+      overflow-y: auto;
+      padding: 48px 56px 96px;
+      transition: opacity 0.2s ease;
+    }
+
+    /* Clase para el cambio suave de contenido entre proyectos */
+    .panel__scroll.is-fading {
+      opacity: 0;
+    }
+
+    /* Botón de cierre discreto */
+    .panel__close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      font-size: 50px;
+      line-height: 1;
+      z-index: 2;
+    }
+
+    /* ===== 5. CONTENIDO INTERNO DE CADA PROYECTO ===== */
+    .project__title {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .project__meta {
+      font-size: 13px;
+      color: #666666;
+      margin-bottom: 56px;
+    }
+
+    .phase {
+      margin-bottom: 64px;
+    }
+
+    .phase__label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #111111;
+      margin-bottom: 16px;
+    }
+
+    .phase p {
+      max-width: 62ch;
+      color: #333333;
+      margin-bottom: 16px;
+    }
+
+    /* Recuadro de imagen pendiente (se sustituirá por <img> con rutas locales en img/) */
+    .placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 4 / 3;
+      border: 1px dashed #BBBBBB;
+      color: #888888;
+      font-size: 13px;
+      text-align: center;
+      padding: 24px;
+      margin-top: 16px;
+    }
+
+    /* ===== 6. SECCIÓN DE CONTACTO ===== */
+    .contact__list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 18px;
+    }
+
+    .contact__list a {
+      color: #111111;
+      text-decoration: none;
+      border-bottom: 1px solid #111111;
+    }
+
+    /* ===== 7. RESPONSIVE: MÓVIL Y TABLET ===== */
+    @media (max-width: 800px) {
+      html, body {
+        height: auto;
+        overflow: auto;
+      }
+
+      /* Una sola columna en vertical */
+      .grid {
+        grid-template-columns: 1fr;
+        height: auto;
+        min-height: 100vh;
+      }
+
+      .nav {
+        grid-column: 1;
+        padding: 24px;
+        gap: 40px;
+        justify-content: flex-start;
+      }
+
+      /* En móvil el panel ocupa toda la pantalla como capa superpuesta */
+      .panel {
+        grid-column: auto;
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+      }
+
+      .panel__scroll {
+        padding: 72px 24px 64px;
+      }
+
+      .project__title {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== ESTRUCTURA PRINCIPAL: RETÍCULA DE 4 COLUMNAS ===== -->
+  <main class="grid">
+
+    <!-- ===== COLUMNA 1: NAVEGACIÓN ===== -->
+    <nav class="nav" aria-label="Main navigation">
+
+      <!-- Bloque superior: título NO interactivo -->
+      <p class="nav__title">Guillermo Beltrán — Design portfolio</p>
+
+      <!-- Bloque central: lista de proyectos clicables -->
+      <ul class="nav__projects">
+        <li><button type="button" data-section="pastoret">Stand for Pastoret</button></li>
+        <li><button type="button" data-section="cern">Battery Box at CERN</button></li>
+        <li><button type="button" data-section="dining">Dining table concept</button></li>
+        <li><button type="button" data-section="lluerna">Lluerna</button></li>
+      </ul>
+
+      <!-- Bloque inferior: Contact clicable -->
+      <button type="button" class="nav__contact" data-section="contact">Contact</button>
+
+    </nav>
+
+    <!-- ===== COLUMNAS 2–4: PANEL DESLIZANTE (inicialmente vacío) ===== -->
+    <aside class="panel" id="panel" aria-hidden="true" aria-live="polite">
+
+      <!-- Botón de cierre (también se cierra con la tecla Esc) -->
+      <button type="button" class="panel__close" id="panel-close" aria-label="Close panel">×</button>
+
+      <!-- Contenedor donde JavaScript inserta el contenido de cada sección -->
+      <div class="panel__scroll" id="panel-body"></div>
+
+    </aside>
+
+  </main>
+
+  <!-- ===== SCRIPT: CONTENIDO Y COMPORTAMIENTO DEL PANEL ===== -->
+  <script>
+    /* ===== 1. CONTENIDO DE LAS SECCIONES =====
+       Todos los textos son PLACEHOLDERS marcados hasta recibir los textos finales.
+       Las imágenes también son placeholders hasta confirmar los nombres de archivo en img/. */
+
+    const SECTIONS = {
+
+      /* Proyecto: Stand for Pastoret */
+      pastoret: {
+        title: "Stand for Pastoret",
+        meta: "Año: [pendiente] · Cliente: [pendiente] · Rol: [pendiente]",
+        phases: [
+          {
+            label: "Concept",
+            text: "[PLACEHOLDER: texto Concept, ~200 palabras, pendiente]",
+            image: "[Imagen pendiente: nombre de archivo en img/]"
+          },
+          {
+            label: "Development",
+            text: "[PLACEHOLDER: texto Development, ~200 palabras, pendiente]",
+            image: "[Imagen pendiente: nombre de archivo en img/]"
+          },
+          {
+            label: "Production",
+            text: "[PLACEHOLDER: texto Production, ~200 palabras, pendiente]",
+            image: "[Imagen pendiente: nombre de archivo en img/]"
+          }
+        ]
+      },
+
+      /* Proyecto: Battery Box at CERN */
+      cern: {
+        title: "Battery Box at CERN",
+        meta: "Año: [pendiente] · Cliente: [pendiente] · Rol: [pendiente]",
+        phases: [
+          {
+            label: "Concept",
+            text: "[PLACEHOLDER: texto Concept, ~200 palabras, pendiente]",
+            image: "[Imagen pendiente: nombre de archivo en img/]"
+          },
+          {
+            label: "Development",
+            text: "[PLACEHOLDER: texto Development, ~200 palabras, pendiente]",
+            image: "[Imagen pendiente: nombre de archivo en img/]"
+          },
+          {
+            label: "Production",
+            text: "[PLACEHOLDER: texto Production, ~200 palabras, pendiente]",
+            image: "[Imagen pendiente: nombre de archivo en img/]"
+          }
+        ]
+      },
+
+      /* Proyecto: Dining table concept */
+      dining: {
+        title: "Dining table concept",
+        meta: "Año: [pendiente] · Categoría: Concept · Rol: [pendiente]",
+        phases: [
+          {
+            label: "Concept",
+            text: "[PLACEHOLDER: texto Concept, ~200 palabras, pendiente]",
+            image: "[Imagen pendiente: nombre de archivo en img/]"
+          },
+          {
+            label: "Development",
+            text: "[PLACEHOLDER: texto Development, ~200 palabras, pendiente]",
+            image: "[Imagen pendiente: nombre de archivo en img/]"
+          },
+          {
+            label: "Production",
+            text: "[PLACEHOLDER: texto Production (final form), ~200 palabras, pendiente]",
+            image: "[Imagen pendiente: nombre de archivo en img/]"
+          }
+        ]
+      },
+
+      /* Proyecto: Lluerna */
+      lluerna: {
+        title: "Lluerna",
+        meta: "Año: [pendiente] · Cliente: [pendiente] · Rol: [pendiente]",
+        phases: [
+          {
+            label: "Concept",
+            text: "[PLACEHOLDER: texto Concept, ~200 palabras, pendiente]",
+            image: "[Imagen pendiente: nombre de archivo en img/]"
+          },
+          {
+            label: "Development",
+            text: "[PLACEHOLDER: texto Development, ~200 palabras, pendiente]",
+            image: "[Imagen pendiente: nombre de archivo en img/]"
+          },
+          {
+            label: "Production",
+            text: "[PLACEHOLDER: texto Production, ~200 palabras, pendiente]",
+            image: "[Imagen pendiente: nombre de archivo en img/]"
+          }
+        ]
+      },
+
+      /* Sección: Contact */
+      contact: {
+        title: "Contact",
+        contact: true
+      }
+    };
+
+    /* ===== 2. REFERENCIAS A ELEMENTOS DEL DOM ===== */
+    const panel      = document.getElementById("panel");
+    const panelBody  = document.getElementById("panel-body");
+    const closeBtn   = document.getElementById("panel-close");
+    const triggers   = document.querySelectorAll("[data-section]");
+
+    /* ===== 3. GENERAR HTML DEL CONTENIDO DE UNA SECCIÓN ===== */
+    function buildContent(key) {
+      const data = SECTIONS[key];
+
+      /* Sección de contacto: email y teléfono */
+      if (data.contact) {
+        return `
+          <h2 class="project__title">${data.title}</h2>
+          <ul class="contact__list">
+            <li><a href="mailto:guillebeltran.pd@gmail.com">guillebeltran.pd@gmail.com</a></li>
+            <li><a href="tel:+34687448988">+34 687 448 988</a></li>
+          </ul>
+        `;
+      }
+
+      /* Proyecto: ficha técnica + 3 fases (Concept, Development, Production) */
+      const phasesHTML = data.phases.map(phase => `
+        <section class="phase">
+          <h3 class="phase__label">${phase.label}</h3>
+          <p>${phase.text}</p>
+          <div class="placeholder">${phase.image}</div>
+        </section>
+      `).join("");
+
+      return `
+        <h2 class="project__title">${data.title}</h2>
+        <p class="project__meta">${data.meta}</p>
+        ${phasesHTML}
+      `;
+    }
+
+    /* ===== 4. ABRIR PANEL (o cambiar de contenido con transición suave) ===== */
+    function openPanel(key) {
+      const isAlreadyOpen = panel.classList.contains("is-open");
+
+      /* Si el panel ya está abierto, primero se desvanece el contenido actual */
+      if (isAlreadyOpen) {
+        panelBody.classList.add("is-fading");
+        setTimeout(() => {
+          panelBody.innerHTML = buildContent(key);
+          panelBody.scrollTop = 0;
+          panelBody.classList.remove("is-fading");
+        }, 200);
+      } else {
+        panelBody.innerHTML = buildContent(key);
+        panelBody.scrollTop = 0;
+      }
+
+      panel.classList.add("is-open");
+      panel.setAttribute("aria-hidden", "false");
+
+      /* Marca visualmente el elemento de la columna 1 que está activo */
+      triggers.forEach(btn => btn.removeAttribute("aria-current"));
+      document.querySelector(`[data-section="${key}"]`).setAttribute("aria-current", "true");
+    }
+
+    /* ===== 5. CERRAR PANEL (botón × o tecla Esc) ===== */
+    function closePanel() {
+      panel.classList.remove("is-open");
+      panel.setAttribute("aria-hidden", "true");
+      triggers.forEach(btn => btn.removeAttribute("aria-current"));
+    }
+
+    /* ===== 6. EVENTOS ===== */
+
+    /* Clic en cada proyecto o en Contact */
+    triggers.forEach(btn => {
+      btn.addEventListener("click", () => openPanel(btn.dataset.section));
+    });
+
+    /* Clic en el botón de cierre */
+    closeBtn.addEventListener("click", closePanel);
+
+    /* Tecla Esc */
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closePanel();
+    });
+  </script>
+
+</body>
+</html>
