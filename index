@@ -111,6 +111,8 @@
     /* Bloque inferior: Contact */
     .nav__contact {
       display: inline-block;
+      font-size: var(--size-m);
+      font-weight: var(--weight-bold);
     }
 
     /* ===== 4. PANEL DERECHO (OCUPA COLUMNAS 2–4) ===== */
@@ -207,7 +209,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      font-size: 18px;
+      font-size: var(--size-s);
     }
 
     .contact__list a {
@@ -279,7 +281,7 @@
       </ul>
 
       <!-- Bloque inferior: Contact clicable -->
-      <button type="button" class="nav__contact" data-section="contact">Contact</button>
+      <button type="button" class="nav__contact" data-section="contact">About me</button>
 
     </nav>
 
@@ -398,7 +400,7 @@
 
       /* Sección: Contact */
       contact: {
-        title: "Contact",
+        title: "About me",
         contact: true
       }
     };
@@ -416,10 +418,9 @@
       /* Sección de contacto: email y teléfono */
       if (data.contact) {
         return `
-          <h2 class="project__title">${data.title}</h2>
           <ul class="contact__list">
             <li><a href="mailto:guillebeltran.pd@gmail.com">guillebeltran.pd@gmail.com</a></li>
-            <li><a href="tel:+34687448988">+34 687 448 988</a></li>
+            <li><a href="tel:+34687448988">+34 687 44 89 88</a></li>
           </ul>
         `;
       }
