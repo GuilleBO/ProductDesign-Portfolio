@@ -6,10 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Guillermo Beltrán — Design portfolio</title>
 
-    <!-- ===== FUENTE BARLOW (Google Fonts, licencia abierta) ===== -->
+    <!-- ===== FUENTE CORMORANT GARAMOND (Google Fonts, licencia abierta) ===== -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     /* ===== 1. RESET Y BASE TIPOGRÁFICA ===== */
@@ -17,11 +17,23 @@
 
     html, body { height: 100%; }
 
+        /* ===== 1b. ESCALA TIPOGRÁFICA DEL PROYECTO ===== */
+    :root {
+      --size-s: 20px;   /* Tamaño S */
+      --size-m: 30px;   /* Tamaño M */
+      --size-l: 45px;   /* Tamaño L */
+
+      --weight-medium: 600;
+      --weight-bold: 900;
+
+      --color-text: #2B3B47; /* Color principal del texto */
+    }
+
     body {
-      background: #FFFFFF;
-      color: #111111;
-      font-family: "Barlow", Helvetica, Arial, sans-serif;
-      font-size: 25px;
+      background: #ebebeb;
+      color: var(--color-text);
+      font-family: "Cormorant Garamond", Garamond, "Times New Roman", serif;
+      font-size: var(--size-s);
       line-height: 1.5;
       overflow: hidden; /* En escritorio la landing ocupa solo la pantalla */
     }
@@ -37,7 +49,7 @@
     }
 
     button:focus-visible {
-      outline: 1px solid #111111;
+      outline: 1px solid var(--color-text);
       outline-offset: 4px;
     }
 
@@ -50,20 +62,36 @@
       position: relative;
     }
 
-    /* ===== 3. COLUMNA 1: NAVEGACIÓN (título, lista de proyectos y contacto) ===== */
+    /* ===== 3. COLUMNA 1: NAVEGACIÓN ===== */
     .nav {
       grid-column: 1 / 2;
       grid-row: 1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 32px 24px;
+      /* Arriba 55px y a la izquierda 50px: posición del bloque del título */
+      padding: 55px 24px 32px 50px;
     }
 
-    /* Título: bloque NO interactivo (no abre panel) */
+    /* Bloque del título: dos líneas, no interactivo */
     .nav__title {
-      font-weight: 600;
-      max-width: 22ch;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    /* Línea 1: "Guillermo Beltrán" en tamaño S, peso Medium */
+    .nav__name {
+      font-size: var(--size-s);
+      font-weight: var(--weight-medium);
+      line-height: 1.2;
+    }
+
+    /* Línea 2: "Design Portfolio" en tamaño L, peso Bold */
+    .nav__role {
+      font-size: var(--size-l);
+      font-weight: var(--weight-bold);
+      line-height: 1;
     }
 
     /* Bloque central: lista de proyectos */
@@ -237,7 +265,10 @@
     <nav class="nav" aria-label="Main navigation">
 
       <!-- Bloque superior: título NO interactivo -->
-      <p class="nav__title">Guillermo Beltrán — Design portfolio</p>
+      <p class="nav__title">
+        <span class="nav__name">Guillermo Beltrán</span>
+        <span class="nav__role">Design Portfolio</span>
+      </p>
 
       <!-- Bloque central: lista de proyectos clicables -->
       <ul class="nav__projects">
