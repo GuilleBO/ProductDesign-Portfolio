@@ -6,10 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Guillermo Beltrán — Design portfolio</title>
 
-    <!-- ===== FUENTE BARLOW (Google Fonts, licencia abierta) ===== -->
+    <!-- ===== FUENTE CORMORANT GARAMOND (Google Fonts, licencia abierta) ===== -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     /* ===== 1. RESET Y BASE TIPOGRÁFICA ===== */
@@ -17,11 +17,23 @@
 
     html, body { height: 100%; }
 
+        /* ===== 1b. ESCALA TIPOGRÁFICA DEL PROYECTO ===== */
+    :root {
+      --size-s: 20px;   /* Tamaño S */
+      --size-m: 30px;   /* Tamaño M */
+      --size-l: 45px;   /* Tamaño L */
+
+      --weight-medium: 500;
+      --weight-bold: 900;
+
+      --color-text: #2B3B47; /* Color principal del texto */
+    }
+
     body {
-      background: #FFFFFF;
-      color: #111111;
-      font-family: "Barlow", Helvetica, Arial, sans-serif;
-      font-size: 25px;
+      background: #ebebeb;
+      color: var(--color-text);
+      font-family: "Cormorant Garamond", Garamond, "Times New Roman", serif;
+      font-size: var(--size-s);
       line-height: 1.5;
       overflow: hidden; /* En escritorio la landing ocupa solo la pantalla */
     }
@@ -37,7 +49,7 @@
     }
 
     button:focus-visible {
-      outline: 1px solid #111111;
+      outline: 1px solid var(--color-text);
       outline-offset: 4px;
     }
 
@@ -50,28 +62,63 @@
       position: relative;
     }
 
-    /* ===== 3. COLUMNA 1: NAVEGACIÓN (título, lista de proyectos y contacto) ===== */
+    /* ===== 3. COLUMNA 1: NAVEGACIÓN ===== */
     .nav {
       grid-column: 1 / 2;
       grid-row: 1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 32px 24px;
+      /* Arriba 55px y a la izquierda 50px: posición del bloque del título */
+      padding: 55px 24px 32px 50px;
     }
 
-    /* Título: bloque NO interactivo (no abre panel) */
+    /* Bloque del título: dos líneas, no interactivo */
     .nav__title {
-      font-weight: 600;
-      max-width: 22ch;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    /* Línea 1: "Guillermo Beltrán" en tamaño S, peso Medium */
+    .nav__name {
+      font-size: var(--size-s);
+      font-weight: var(--weight-medium);
+      line-height: 1.2;
+    }
+
+    /* Línea 2: "Design Portfolio" en tamaño L, peso Bold */
+    .nav__role {
+      font-size: var(--size-l);
+      font-weight: var(--weight-bold);
+      line-height: 1;
     }
 
     /* Bloque central: lista de proyectos */
     .nav__projects {
-      list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 32px;
+    }
+
+    .nav__group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }    
+    
+    .nav__group-title {
+      font-size: var(--size-m);
+      font-weight: var(--weight-bold);
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    .nav__projects button,
+    .nav__contact {
+      font-size: var(--size-s);
+      font-weight: var(--weight-medium);
+      line-height: 1.3;
     }
 
     .nav__projects button:hover,
@@ -83,6 +130,8 @@
     /* Bloque inferior: Contact */
     .nav__contact {
       display: inline-block;
+      font-size: var(--size-m);
+      font-weight: var(--weight-bold);
     }
 
     /* ===== 4. PANEL DERECHO (OCUPA COLUMNAS 2–4) ===== */
@@ -149,7 +198,7 @@
       font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.12em;
-      color: #111111;
+      color: var(--color-text);
       margin-bottom: 16px;
     }
 
@@ -179,13 +228,13 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      font-size: 18px;
+      font-size: var(--size-s);
     }
 
     .contact__list a {
-      color: #111111;
+      color: var(--color-text);
       text-decoration: none;
-      border-bottom: 1px solid #111111;
+      border-bottom: 1px solid var(--color-text);
     }
 
     /* ===== 7. RESPONSIVE: MÓVIL Y TABLET ===== */
@@ -237,18 +286,36 @@
     <nav class="nav" aria-label="Main navigation">
 
       <!-- Bloque superior: título NO interactivo -->
-      <p class="nav__title">Guillermo Beltrán — Design portfolio</p>
+      <p class="nav__title">
+        <span class="nav__name">Guillermo Beltrán</span>
+        <span class="nav__role">Design Portfolio</span>
+      </p>
 
       <!-- Bloque central: lista de proyectos clicables -->
-      <ul class="nav__projects">
-        <li><button type="button" data-section="pastoret">Stand for Pastoret</button></li>
-        <li><button type="button" data-section="cern">Battery Box at CERN</button></li>
-        <li><button type="button" data-section="dining">Dining table concept</button></li>
-        <li><button type="button" data-section="lluerna">Lluerna</button></li>
-      </ul>
+           <!-- Bloque central: About me y grupos de proyectos clicables -->
+      <div class="nav__projects">
+
+        <!-- Grupo: Product Design -->
+        <div class="nav__group">
+          <p class="nav__group-title">Product Design</p>
+          <button type="button" data-section="pastoret">Stand for Pastoret</button>
+          <button type="button" data-section="cern">Battery box</button>
+          <button type="button" data-section="dining">Dining table concept</button>
+          <button type="button" data-section="lluerna">Lluerna</button>
+        </div>
+
+        <!-- Grupo: Eyewear -->
+        <div class="nav__group">
+          <p class="nav__group-title">Eyewear</p>
+          <button type="button" data-section="desmontual">Desmontual</button>
+          <button type="button" data-section="sheriff">Working at Sheriff & Cherry</button>
+          <button type="button" data-section="techno">Techno 005 - Collab. with Acromatyx</button>
+        </div>
+
+      </div>
 
       <!-- Bloque inferior: Contact clicable -->
-      <button type="button" class="nav__contact" data-section="contact">Contact</button>
+      <button type="button" class="nav__contact" data-section="contact">About me</button>
 
     </nav>
 
@@ -270,6 +337,20 @@
     /* ===== 1. CONTENIDO DE LAS SECCIONES =====
        Todos los textos son PLACEHOLDERS marcados hasta recibir los textos finales.
        Las imágenes también son placeholders hasta confirmar los nombres de archivo en img/. */
+    
+    /* Plantilla para proyectos con textos pendientes (mismo formato de 3 fases) */
+    function placeholderProject(title) {
+      const phase = label => ({
+        label,
+        text: `[PLACEHOLDER: texto ${label}, ~200 palabras, pendiente]`,
+        image: "[Imagen pendiente: nombre de archivo en img/]"
+      });
+      return {
+        title,
+        meta: "Año: [pendiente] · Cliente: [pendiente] · Rol: [pendiente]",
+        phases: [phase("Concept"), phase("Development"), phase("Production")]
+      };
+    }
 
     const SECTIONS = {
 
@@ -365,9 +446,20 @@
         ]
       },
 
+      /* Sección: About me (texto simple) */
+      about: {
+        title: "About me",
+        text: "[PLACEHOLDER: texto About me, pendiente]"
+      },
+
+      /* Proyectos nuevos del grupo Eyewear */
+      desmontual: placeholderProject("Desmontual"),
+      sheriff: placeholderProject("Working at Sheriff & Cherry"),
+      techno: placeholderProject("Techno 005 - Collab. with Acromatyx"),
+
       /* Sección: Contact */
       contact: {
-        title: "Contact",
+        title: "About me",
         contact: true
       }
     };
@@ -382,13 +474,20 @@
     function buildContent(key) {
       const data = SECTIONS[key];
 
+      /* Sección de texto simple (About me) */
+      if (data.text) {
+        return `
+          <h2 class="project__title">${data.title}</h2>
+          <p>${data.text}</p>
+        `;
+      }
+
       /* Sección de contacto: email y teléfono */
       if (data.contact) {
         return `
-          <h2 class="project__title">${data.title}</h2>
           <ul class="contact__list">
             <li><a href="mailto:guillebeltran.pd@gmail.com">guillebeltran.pd@gmail.com</a></li>
-            <li><a href="tel:+34687448988">+34 687 448 988</a></li>
+            <li><a href="tel:+34687448988">+34 687 44 89 88</a></li>
           </ul>
         `;
       }
