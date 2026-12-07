@@ -237,6 +237,26 @@
       border-bottom: 1px solid var(--color-text);
     }
 
+    /* ===== 6b. CUADRÍCULA DE IMÁGENES: 1 fila y 3 columnas ===== */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 16px;
+    }
+
+    /* Cada miniatura es un botón clicable; hereda el recuadro de .placeholder */
+    .gallery__item {
+      width: 100%;
+      margin-top: 0;
+      cursor: pointer;
+      background: #FFFFFF;
+    }
+
+    .gallery__item:hover {
+      border-color: var(--color-text);
+    }    
+
     /* ===== 7. RESPONSIVE: MÓVIL Y TABLET ===== */
     @media (max-width: 800px) {
       html, body {
@@ -274,6 +294,72 @@
         font-size: 22px;
       }
     }
+
+    /* ===== 8. VENTANA EMERGENTE DE IMAGEN (LIGHTBOX) ===== */
+    /* Capa a pantalla completa que oscurece el fondo y centra la imagen */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s;
+    }
+
+    /* Clase que muestra la ventana (la añade el JavaScript) */
+    .lightbox.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Contenedor blanco con la imagen y el pie de foto */
+    .lightbox__figure {
+      width: 100%;
+      max-width: 900px;
+      background: #FFFFFF;
+      padding: 16px;
+    }
+
+    /* Área de la imagen ampliada (placeholder hasta recibir los archivos) */
+    .lightbox__image {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 4 / 3;
+      border: 1px dashed #BBBBBB;
+      color: #888888;
+      font-size: 13px;
+      text-align: center;
+      padding: 24px;
+    }    
+    
+    /* Fila del pie de foto: texto a la izquierda y X a la derecha */
+    .lightbox__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    /* Texto del pie de foto */
+    .lightbox__caption {
+      font-size: 15px;
+      color: #333333;
+    }
+
+    /* Botón × dentro del pie, en la esquina inferior derecha de la ventana */
+    .lightbox__close {
+      font-size: 24px;
+      line-height: 1;
+      color: var(--color-text);
+    }
+    
   </style>
 </head>
 
@@ -332,6 +418,21 @@
 
   </main>
 
+    <!-- ===== VENTANA EMERGENTE DE IMAGEN: oscurece el fondo y muestra la imagen con pie ===== -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+
+    <figure class="lightbox__figure">
+      <div class="lightbox__image" id="lightbox-image"></div>
+
+      <!-- Pie de foto con la X a la derecha, en la misma fila -->
+      <figcaption class="lightbox__footer">
+        <span class="lightbox__caption" id="lightbox-caption"></span>
+        <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Close image">×</button>
+      </figcaption>
+    </figure>
+
+  </div>
+
   <!-- ===== SCRIPT: CONTENIDO Y COMPORTAMIENTO DEL PANEL ===== -->
   <script>
     /* ===== 1. CONTENIDO DE LAS SECCIONES =====
@@ -343,13 +444,21 @@
       const phase = label => ({
         label,
         text: `[PLACEHOLDER: texto ${label}, ~200 palabras, pendiente]`,
-        image: "[Imagen pendiente: nombre de archivo en img/]"
+        images:  imagePlaceholders()
       });
       return {
         title,
         meta: "Año: [pendiente] · Cliente: [pendiente] · Rol: [pendiente]",
         phases: [phase("Concept"), phase("Development"), phase("Production")]
       };
+    }
+
+    /* Devuelve 3 placeholders de imagen por fase, cada uno con texto alternativo y pie de foto */
+    function imagePlaceholders() {
+      return [1, 2, 3].map(n => ({
+        alt: `[Imagen ${n} pendiente]`,
+        caption: `[Pie de foto ${n} pendiente]`
+      }));
     }
 
     const SECTIONS = {
@@ -362,17 +471,17 @@
           {
             label: "Concept",
             text: "[PLACEHOLDER: texto Concept, ~200 palabras, pendiente]",
-            image: "[Imagen pendiente: nombre de archivo en img/]"
+            images:  imagePlaceholders()
           },
           {
             label: "Development",
             text: "[PLACEHOLDER: texto Development, ~200 palabras, pendiente]",
-            image: "[Imagen pendiente: nombre de archivo en img/]"
+            images:  imagePlaceholders()
           },
           {
             label: "Production",
             text: "[PLACEHOLDER: texto Production, ~200 palabras, pendiente]",
-            image: "[Imagen pendiente: nombre de archivo en img/]"
+            images:  imagePlaceholders()
           }
         ]
       },
@@ -385,17 +494,17 @@
           {
             label: "Concept",
             text: "[PLACEHOLDER: texto Concept, ~200 palabras, pendiente]",
-            image: "[Imagen pendiente: nombre de archivo en img/]"
+            images:  imagePlaceholders()
           },
           {
             label: "Development",
             text: "[PLACEHOLDER: texto Development, ~200 palabras, pendiente]",
-            image: "[Imagen pendiente: nombre de archivo en img/]"
+            images:  imagePlaceholders()
           },
           {
             label: "Production",
             text: "[PLACEHOLDER: texto Production, ~200 palabras, pendiente]",
-            image: "[Imagen pendiente: nombre de archivo en img/]"
+            images:  imagePlaceholders()
           }
         ]
       },
@@ -408,17 +517,17 @@
           {
             label: "Concept",
             text: "[PLACEHOLDER: texto Concept, ~200 palabras, pendiente]",
-            image: "[Imagen pendiente: nombre de archivo en img/]"
+            images:  imagePlaceholders()
           },
           {
             label: "Development",
             text: "[PLACEHOLDER: texto Development, ~200 palabras, pendiente]",
-            image: "[Imagen pendiente: nombre de archivo en img/]"
+            images:  imagePlaceholders()
           },
           {
             label: "Production",
             text: "[PLACEHOLDER: texto Production (final form), ~200 palabras, pendiente]",
-            image: "[Imagen pendiente: nombre de archivo en img/]"
+            images:  imagePlaceholders()
           }
         ]
       },
@@ -431,17 +540,17 @@
           {
             label: "Concept",
             text: "[PLACEHOLDER: texto Concept, ~200 palabras, pendiente]",
-            image: "[Imagen pendiente: nombre de archivo en img/]"
+            images:  imagePlaceholders()
           },
           {
             label: "Development",
             text: "[PLACEHOLDER: texto Development, ~200 palabras, pendiente]",
-            image: "[Imagen pendiente: nombre de archivo en img/]"
+            images:  imagePlaceholders()
           },
           {
             label: "Production",
             text: "[PLACEHOLDER: texto Production, ~200 palabras, pendiente]",
-            image: "[Imagen pendiente: nombre de archivo en img/]"
+            images:  imagePlaceholders()
           }
         ]
       },
@@ -465,10 +574,14 @@
     };
 
     /* ===== 2. REFERENCIAS A ELEMENTOS DEL DOM ===== */
-    const panel      = document.getElementById("panel");
-    const panelBody  = document.getElementById("panel-body");
-    const closeBtn   = document.getElementById("panel-close");
-    const triggers   = document.querySelectorAll("[data-section]");
+    const panel = document.getElementById("panel");
+    const panelBody = document.getElementById("panel-body");
+    const closeBtn = document.getElementById("panel-close");
+    const triggers = document.querySelectorAll("[data-section]");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightbox-image");
+    const lightboxCaption = document.getElementById("lightbox-caption");
+    const lightboxClose = document.getElementById("lightbox-close");
 
     /* ===== 3. GENERAR HTML DEL CONTENIDO DE UNA SECCIÓN ===== */
     function buildContent(key) {
@@ -492,12 +605,19 @@
         `;
       }
 
-      /* Proyecto: ficha técnica + 3 fases (Concept, Development, Production) */
+      /* Proyecto: ficha técnica + 3 fases, cada fase con una cuadrícula de 3 imágenes */
       const phasesHTML = data.phases.map(phase => `
         <section class="phase">
           <h3 class="phase__label">${phase.label}</h3>
           <p>${phase.text}</p>
-          <div class="placeholder">${phase.image}</div>
+          <div class="gallery">
+            ${phase.images.map(img => `
+              <button type="button" class="placeholder gallery__item"
+                data-lightbox
+                data-alt="${img.alt}"
+                data-caption="${img.caption}">${img.alt}</button>
+            `).join("")}
+          </div>
         </section>
       `).join("");
 
@@ -540,6 +660,19 @@
       triggers.forEach(btn => btn.removeAttribute("aria-current"));
     }
 
+    /* ===== 5b. VENTANA EMERGENTE DE IMAGEN ===== */
+    function openLightbox(alt, caption) {
+      lightboxImage.textContent = alt;
+      lightboxCaption.textContent = caption;
+      lightbox.classList.add("is-open");
+      lightbox.setAttribute("aria-hidden", "false");
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("is-open");
+      lightbox.setAttribute("aria-hidden", "true");
+    }
+
     /* ===== 6. EVENTOS ===== */
 
     /* Clic en cada proyecto o en Contact */
@@ -550,10 +683,30 @@
     /* Clic en el botón de cierre */
     closeBtn.addEventListener("click", closePanel);
 
-    /* Tecla Esc */
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") closePanel();
+    /* Clic en una miniatura: abre la ventana emergente (delegación de eventos) */
+    panelBody.addEventListener("click", event => {
+      const thumb = event.target.closest("[data-lightbox]");
+      if (thumb) openLightbox(thumb.dataset.alt, thumb.dataset.caption);
     });
+
+    /* Botón × de la ventana emergente */
+    lightboxClose.addEventListener("click", closeLightbox);
+
+    /* Clic en el fondo oscuro (fuera de la figura) también cierra la ventana */
+    lightbox.addEventListener("click", event => {
+      if (event.target === lightbox) closeLightbox();
+    });
+
+    /* Tecla Esc: cierra primero la ventana emergente si está abierta; si no, cierra el panel */
+    document.addEventListener("keydown", event => {
+      if (event.key !== "Escape") return;
+      if (lightbox.classList.contains("is-open")) {
+        closeLightbox();
+      } else {
+        closePanel();
+      }
+    });
+
   </script>
 
 </body>
