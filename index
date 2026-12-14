@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Guillermo Beltrán — Design portfolio</title>
 
-    <!-- ===== FUENTE CORMORANT GARAMOND (Google Fonts, licencia abierta) ===== -->
+  <!-- ===== FUENTE CORMORANT GARAMOND (Google Fonts, licencia abierta) ===== -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
 
     html, body { height: 100%; }
 
-        /* ===== 1b. ESCALA TIPOGRÁFICA DEL PROYECTO ===== */
+    /* ===== 1b. ESCALA TIPOGRÁFICA DEL PROYECTO ===== */
     :root {
       --size-s: 20px;   /* Tamaño S */
       --size-m: 30px;   /* Tamaño M */
@@ -105,8 +105,8 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-    }    
-    
+    }
+
     .nav__group-title {
       font-size: var(--size-m);
       font-weight: var(--weight-bold);
@@ -127,7 +127,7 @@
       text-underline-offset: 3px;
     }
 
-    /* Bloque inferior: Contact */
+    /* Bloque inferior: About me */
     .nav__contact {
       display: inline-block;
       font-size: var(--size-m);
@@ -208,18 +208,18 @@
       margin-bottom: 16px;
     }
 
-    /* Recuadro de imagen pendiente (se sustituirá por <img> con rutas locales en img/) */
-    .placeholder {
+    /* Recuadro de texto para imágenes pendientes (se usa en la galería y en el visor) */
+    .placeholder-box {
       display: flex;
       align-items: center;
       justify-content: center;
-      aspect-ratio: 4 / 3;
+      width: 100%;
+      height: 100%;
       border: 1px dashed #BBBBBB;
       color: #888888;
       font-size: 13px;
       text-align: center;
-      padding: 24px;
-      margin-top: 16px;
+      padding: 16px;
     }
 
     /* ===== 6. SECCIÓN DE CONTACTO ===== */
@@ -237,7 +237,7 @@
       border-bottom: 1px solid var(--color-text);
     }
 
-    /* ===== 6b. CUADRÍCULA DE IMÁGENES: 1 fila y 3 columnas ===== */
+    /* ===== 6b. GALERÍA: 1 fila y 3 columnas por fase ===== */
     .gallery {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -245,19 +245,30 @@
       margin-top: 16px;
     }
 
-    /* Cada miniatura es un botón clicable; hereda el recuadro de .placeholder */
+    /* Cada miniatura es un botón clicable con proporción 4:3 */
     .gallery__item {
+      display: block;
       width: 100%;
-      margin-top: 0;
-      cursor: pointer;
-      background: #FFFFFF;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #EBEBEB;
+      cursor: zoom-in;
     }
 
-    .gallery__item:hover {
-      border-color: var(--color-text);
-    }    
+    /* Foto real dentro de la miniatura, recortada para llenar el recuadro */
+    .gallery__item img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.2s ease;
+    }
 
-    /* ===== 7. RESPONSIVE: MÓVIL Y TABLET ===== */
+    .gallery__item:hover img {
+      opacity: 0.85;
+    }
+
+     /* ===== 7. RESPONSIVE: MÓVIL Y TABLET (menos de 800px) ===== */
     @media (max-width: 800px) {
       html, body {
         height: auto;
@@ -271,11 +282,19 @@
         min-height: 100vh;
       }
 
+      /* Columna de navegación ocupa todo el ancho, con más aire entre bloques */
       .nav {
         grid-column: 1;
         padding: 24px;
         gap: 40px;
         justify-content: flex-start;
+      }
+
+      /* Los tamaños de texto se reducen para caber en pantallas pequeñas */
+      :root {
+        --size-s: 17px;
+        --size-m: 24px;
+        --size-l: 34px;
       }
 
       /* En móvil el panel ocupa toda la pantalla como capa superpuesta */
@@ -292,6 +311,36 @@
 
       .project__title {
         font-size: 22px;
+      }
+
+      .phase {
+        margin-bottom: 48px;
+      }
+
+      /* Galería: una imagen por fila para que cada una sea legible */
+      .gallery {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      /* Ventana emergente: más margen, caja a todo el ancho disponible */
+      .lightbox {
+        padding: 16px;
+      }
+
+      .lightbox__figure {
+        padding: 12px;
+      }
+
+      .lightbox__caption {
+        font-size: 14px;
+      }
+
+      /* Botón de cierre del panel más pequeño para no tapar el texto */
+      .panel__close {
+        top: 12px;
+        right: 16px;
+        font-size: 40px;
       }
     }
 
@@ -325,19 +374,25 @@
       padding: 16px;
     }
 
-    /* Área de la imagen ampliada (placeholder hasta recibir los archivos) */
+    /* Área de la imagen ampliada */
     .lightbox__image {
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: #EBEBEB;
+    }
+
+    /* Foto ampliada: se ajusta entera dentro del área sin recortarse */
+    .lightbox__image img {
+      display: block;
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+    }
+
+    /* Placeholder dentro del visor: mantiene la proporción 4:3 */
+    .lightbox__image .placeholder-box {
       aspect-ratio: 4 / 3;
-      border: 1px dashed #BBBBBB;
-      color: #888888;
-      font-size: 13px;
-      text-align: center;
-      padding: 24px;
-    }    
-    
+      height: auto;
+    }
+
     /* Fila del pie de foto: texto a la izquierda y X a la derecha */
     .lightbox__footer {
       display: flex;
@@ -359,7 +414,7 @@
       line-height: 1;
       color: var(--color-text);
     }
-    
+
   </style>
 </head>
 
@@ -377,8 +432,7 @@
         <span class="nav__role">Design Portfolio</span>
       </p>
 
-      <!-- Bloque central: lista de proyectos clicables -->
-           <!-- Bloque central: About me y grupos de proyectos clicables -->
+      <!-- Bloque central: About me y grupos de proyectos clicables -->
       <div class="nav__projects">
 
         <!-- Grupo: Product Design -->
@@ -400,7 +454,7 @@
 
       </div>
 
-      <!-- Bloque inferior: Contact clicable -->
+      <!-- Bloque inferior: About me clicable -->
       <button type="button" class="nav__contact" data-section="contact">About me</button>
 
     </nav>
@@ -418,7 +472,7 @@
 
   </main>
 
-    <!-- ===== VENTANA EMERGENTE DE IMAGEN: oscurece el fondo y muestra la imagen con pie ===== -->
+  <!-- ===== VENTANA EMERGENTE DE IMAGEN: oscurece el fondo y muestra la imagen con pie ===== -->
   <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
 
     <figure class="lightbox__figure">
@@ -437,14 +491,14 @@
   <script>
     /* ===== 1. CONTENIDO DE LAS SECCIONES =====
        Todos los textos son PLACEHOLDERS marcados hasta recibir los textos finales.
-       Las imágenes también son placeholders hasta confirmar los nombres de archivo en img/. */
-    
+       Las imágenes son placeholders hasta añadir sus rutas en ProjectImages/. */
+
     /* Plantilla para proyectos con textos pendientes (mismo formato de 3 fases) */
     function placeholderProject(title) {
       const phase = label => ({
         label,
         text: `[PLACEHOLDER: texto ${label}, ~200 palabras, pendiente]`,
-        images:  imagePlaceholders()
+        images: imagePlaceholders()
       });
       return {
         title,
@@ -453,11 +507,21 @@
       };
     }
 
-    /* Devuelve 3 placeholders de imagen por fase, cada uno con texto alternativo y pie de foto */
-    function imagePlaceholders() {
+    /* Devuelve 3 imágenes para una fase. Si la fase tiene "images" con rutas, usa esas;
+       si no, devuelve placeholders de texto. Cada elemento tiene src (ruta, vacía si no hay),
+       pie (pie de foto) y label (texto que se muestra si no hay archivo) */
+    function imagePlaceholders(phase) {
+      if (phase && Array.isArray(phase.images) && phase.images.length === 3) {
+        return phase.images.map(img => ({
+          src: img.src,
+          pie: img.pie,
+          label: img.label || "[Imagen pendiente]"
+        }));
+      }
       return [1, 2, 3].map(n => ({
-        alt: `[Imagen ${n} pendiente]`,
-        caption: `[Pie de foto ${n} pendiente]`
+        src: "",
+        pie: `[Pie de foto ${n} pendiente]`,
+        label: `[Imagen ${n} pendiente]`
       }));
     }
 
@@ -466,22 +530,27 @@
       /* Proyecto: Stand for Pastoret */
       pastoret: {
         title: "Stand for Pastoret",
-        meta: "Año: [pendiente] · Cliente: [pendiente] · Rol: [pendiente]",
+        meta: "2024 · Pastoret · Product Designer",
         phases: [
           {
             label: "Concept",
-            text: "[PLACEHOLDER: texto Concept, ~200 palabras, pendiente]",
-            images:  imagePlaceholders()
+            text: "This project was the Pastoret stand for Alimentaria 2024. Working closely with Art Director Chu Uroz, my role was to translate his initial sketches into fully realized, production-ready designs. Beyond the sketches, this process involved constant communication and several meetings with the brand so we were perfectly aligned.",
+            // Rutas de las 3 imágenes de apoyo. "pie" es el pie de foto (pendiente)
+            images: [
+              { src: "ProjectImages/Pastoret/Pastoret_Concept_1.jpeg", pie: "[Pie de foto 1 pendiente]" },
+              { src: "ProjectImages/Pastoret/Pastoret_Concept_2.jpeg", pie: "[Pie de foto 2 pendiente]" },
+              { src: "ProjectImages/Pastoret/Pastoret_Concept_3.jpeg", pie: "[Pie de foto 3 pendiente]" }
+            ]
           },
           {
             label: "Development",
-            text: "[PLACEHOLDER: texto Development, ~200 palabras, pendiente]",
-            images:  imagePlaceholders()
+            text: "The project evolved from image references, mock-ups, a 3D development, a graphic indentity behind all the “scene actors” and the technical documentation necessary to align with collaborators like OnionLab.",
+            images: imagePlaceholders()
           },
           {
             label: "Production",
-            text: "[PLACEHOLDER: texto Production, ~200 palabras, pendiente]",
-            images:  imagePlaceholders()
+            text: "The final stand was a successful design project. It was the only space attaria that challenged the traditional standards, proposing a fresh narrative for the product. The space was conceived as a giant fridge where every new product was showcased as a key element. The star was the new 500g package, featured in what we called ‘The Sistine Chapel’, an immersive 360° space where visitors could experience the entire Pastoret production process.",
+            images: imagePlaceholders()
           }
         ]
       },
@@ -489,22 +558,22 @@
       /* Proyecto: Battery Box at CERN */
       cern: {
         title: "Battery Box at CERN",
-        meta: "Año: [pendiente] · Cliente: [pendiente] · Rol: [pendiente]",
+        meta: "2022 · CERN · Product Designer",
         phases: [
           {
             label: "Concept",
-            text: "[PLACEHOLDER: texto Concept, ~200 palabras, pendiente]",
-            images:  imagePlaceholders()
+            text: "This project came from CERN (Switzerland) to improve battery disposal for their public spaces. At first they sent the picture below saying “this is what we have now, do your best”. This project was very special because I had the pleasure to work closely with my friend and design mate Carla Jörgens. As usually the first steps were about sketching exploration, looking for the best balance of function, usability and aesthetics (and budget).",
+            images: imagePlaceholders()
           },
           {
             label: "Development",
-            text: "[PLACEHOLDER: texto Development, ~200 palabras, pendiente]",
-            images:  imagePlaceholders()
+            text: "While the final result is the tip of the iceberg, our main challenge was designing remotely without site access. We had to rely on non-designers for information, so the key point was creating a highly intuitive product not just for the end user, but for the maintenance staff as well.",
+            images: imagePlaceholders()
           },
           {
             label: "Production",
-            text: "[PLACEHOLDER: texto Production, ~200 palabras, pendiente]",
-            images:  imagePlaceholders()
+            text: "CERN Battery Box was born as a universal solution for all battery types for CERN’s public areas. The interface provides detailed instructions for correct disposal, while the ergonomic door design ensures that maintenance staff can access and manage the interior efficiently using just one hand.",
+            images: imagePlaceholders()
           }
         ]
       },
@@ -512,22 +581,22 @@
       /* Proyecto: Dining table concept */
       dining: {
         title: "Dining table concept",
-        meta: "Año: [pendiente] · Categoría: Concept · Rol: [pendiente]",
+        meta: "2021 · Personal Project · Product Designer",
         phases: [
           {
             label: "Concept",
-            text: "[PLACEHOLDER: texto Concept, ~200 palabras, pendiente]",
-            images:  imagePlaceholders()
+            text: "Conceived to resolve the spatial constraints of contemporary living, this folding dining table provides an expansive shape for dining moments while maintaining a compact format when stored. The design narrative draws deep inspiration from traditional rustic harvest tables, known for their utilitarian folding mechanisms and efficient stowage. Rather than relying on conventional ideation sketches, the conceptual phase of this project was shaped through foldable references and technical research.",
+            images: imagePlaceholders()
           },
           {
             label: "Development",
-            text: "[PLACEHOLDER: texto Development, ~200 palabras, pendiente]",
-            images:  imagePlaceholders()
+            text: "Once the functional and dimension references were clear, it was time to design how this table should be. Finally, it was decided to opt for rotating legs that folded on themselves. In an initial proposal, the unfolding system were two legs that unfold from an articulated point, but finally, in order to simplify the number of legs and material, it was reduced to a single arm that opens in a butterfly move. The central column is not aligned with the longitudinal axis of the tabletop, but also describes a diagonal to better distribute the space and efforts. The tabletop is divided into three parts. Two of them fold downwards to reduce the occupied volume.",
+            images: imagePlaceholders()
           },
           {
             label: "Production",
-            text: "[PLACEHOLDER: texto Production (final form), ~200 palabras, pendiente]",
-            images:  imagePlaceholders()
+            text: "Finally, at the conceptual level, the chosen material will be acacia or walnut wood. Also a light wood (like oak) would work well with this design. This is a first concept that should go to production with the corresponding transfer of technical information to the manufacturer. For this reason this is a first version that would surely have slight changes, but the harvest table concept for the living room would remain rooted.",
+            images: imagePlaceholders()
           }
         ]
       },
@@ -535,22 +604,22 @@
       /* Proyecto: Lluerna */
       lluerna: {
         title: "Lluerna",
-        meta: "Año: [pendiente] · Cliente: [pendiente] · Rol: [pendiente]",
+        meta: "2026 · El Perro Verde · Product Designer",
         phases: [
           {
             label: "Concept",
-            text: "[PLACEHOLDER: texto Concept, ~200 palabras, pendiente]",
-            images:  imagePlaceholders()
+            text: "Lluerna was developed as a submission for the InspiredBarcelona x El perro verde design competition. The white wine brand challenged the design and craft community to create three distinct proposals embodying the brand's core identity. Building upon this brief, Lluerna was conceived with a clear initial vision: exploring transparency, layered aesthetics, and color through the interplay of light. However, the concept evolved organically when a secondary idea emerged and merged with the lighting narrative, transforming the piece into a functional table.",
+            images: imagePlaceholders()
           },
           {
             label: "Development",
-            text: "[PLACEHOLDER: texto Development, ~200 palabras, pendiente]",
-            images:  imagePlaceholders()
+            text: "Integrating the dual requirements of illumination and furniture utility, the design direction evolved into a contemporary side table. With this typology defined, the focus shifted to form-finding and exploring how to combine together layers and color through light. Through iterative ideation, the concept centered on using glass plates tinted in the brand's signature color palette, crowned with a partially reflective bulb. The optical effect was designed to project colored reflections on the floor producing a glare-free, ambient glow created to invite introspection and relaxation with a cup of wine.",
+            images: imagePlaceholders()
           },
           {
-            label: "Production",
-            text: "[PLACEHOLDER: texto Production, ~200 palabras, pendiente]",
-            images:  imagePlaceholders()
+            label: "To final form",
+            text: "Finally, at the conceptual level, Lluerna was presented as a light-table that explores the overlapping of layers, transparencies, and textures to transform the atmosphere of a space. By rotating and combining its planes, the light creates new compositions and reflections, inviting you to discover different perspectives of the same object. Each turn is also a tribute to the traditions surrounding wine, reinterpreted through light and movement.",
+            images: imagePlaceholders()
           }
         ]
       },
@@ -558,7 +627,7 @@
       /* Sección: About me (texto simple) */
       about: {
         title: "About me",
-        text: "[PLACEHOLDER: texto About me, pendiente]"
+        text: "Contact info & CV"
       },
 
       /* Proyectos nuevos del grupo Eyewear */
@@ -583,6 +652,11 @@
     const lightboxCaption = document.getElementById("lightbox-caption");
     const lightboxClose = document.getElementById("lightbox-close");
 
+    /* Escapa comillas y ampersands para usar un texto dentro de un atributo HTML */
+    function escAttr(text) {
+      return String(text).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+    }
+
     /* ===== 3. GENERAR HTML DEL CONTENIDO DE UNA SECCIÓN ===== */
     function buildContent(key) {
       const data = SECTIONS[key];
@@ -605,17 +679,20 @@
         `;
       }
 
-      /* Proyecto: ficha técnica + 3 fases, cada fase con una cuadrícula de 3 imágenes */
-      const phasesHTML = data.phases.map(phase => `
+      /* Proyecto: ficha técnica + 3 fases, cada fase con una galería de 3 imágenes */
+      const phasesHTML = data.phases.map((phase, pIndex) => `
         <section class="phase">
           <h3 class="phase__label">${phase.label}</h3>
           <p>${phase.text}</p>
           <div class="gallery">
-            ${phase.images.map(img => `
-              <button type="button" class="placeholder gallery__item"
-                data-lightbox
-                data-alt="${img.alt}"
-                data-caption="${img.caption}">${img.alt}</button>
+            ${phase.images.map((img, iIndex) => `
+              <button type="button" class="gallery__item"
+                data-lightbox data-phase="${pIndex}" data-index="${iIndex}"
+                aria-label="${escAttr(img.pie)}">
+                ${img.src
+                  ? `<img src="${escAttr(img.src)}" alt="${escAttr(img.pie)}" loading="lazy">`
+                  : `<span class="placeholder-box">${img.label}</span>`}
+              </button>
             `).join("")}
           </div>
         </section>
@@ -631,6 +708,9 @@
     /* ===== 4. ABRIR PANEL (o cambiar de contenido con transición suave) ===== */
     function openPanel(key) {
       const isAlreadyOpen = panel.classList.contains("is-open");
+
+      /* Guarda qué proyecto está abierto, para que la galería sepa de dónde leer las imágenes */
+      panelBody.dataset.current = key;
 
       /* Si el panel ya está abierto, primero se desvanece el contenido actual */
       if (isAlreadyOpen) {
@@ -661,13 +741,30 @@
     }
 
     /* ===== 5b. VENTANA EMERGENTE DE IMAGEN ===== */
-    function openLightbox(alt, caption) {
-      lightboxImage.textContent = alt;
-      lightboxCaption.textContent = caption;
+
+    /* Crea el contenido visual de una imagen: foto real si hay ruta, o placeholder de texto si no */
+    function crearVisual(img) {
+      if (img.src) {
+        const el = document.createElement("img");
+        el.src = img.src;
+        el.alt = img.pie;
+        return el;
+      }
+      const ph = document.createElement("div");
+      ph.className = "placeholder-box";
+      ph.textContent = img.label || "[Imagen pendiente]";
+      return ph;
+    }
+
+    /* Abre el visor con la imagen y su pie de foto */
+    function openLightbox(img) {
+      lightboxImage.replaceChildren(crearVisual(img));
+      lightboxCaption.textContent = img.pie;
       lightbox.classList.add("is-open");
       lightbox.setAttribute("aria-hidden", "false");
     }
 
+    /* Cierra el visor */
     function closeLightbox() {
       lightbox.classList.remove("is-open");
       lightbox.setAttribute("aria-hidden", "true");
@@ -675,7 +772,7 @@
 
     /* ===== 6. EVENTOS ===== */
 
-    /* Clic en cada proyecto o en Contact */
+    /* Clic en cada proyecto o en About me */
     triggers.forEach(btn => {
       btn.addEventListener("click", () => openPanel(btn.dataset.section));
     });
@@ -683,10 +780,12 @@
     /* Clic en el botón de cierre */
     closeBtn.addEventListener("click", closePanel);
 
-    /* Clic en una miniatura: abre la ventana emergente (delegación de eventos) */
+    /* Clic en una miniatura: busca la imagen en SECTIONS y abre el visor (delegación de eventos) */
     panelBody.addEventListener("click", event => {
       const thumb = event.target.closest("[data-lightbox]");
-      if (thumb) openLightbox(thumb.dataset.alt, thumb.dataset.caption);
+      if (!thumb) return;
+      const phase = SECTIONS[panelBody.dataset.current].phases[Number(thumb.dataset.phase)];
+      openLightbox(phase.images[Number(thumb.dataset.index)]);
     });
 
     /* Botón × de la ventana emergente */
