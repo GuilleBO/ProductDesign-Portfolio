@@ -512,21 +512,21 @@
       /* Proyecto: Dining table concept */
       dining: {
         title: "Dining table concept",
-        meta: "Año: [pendiente] · Categoría: Concept · Rol: [pendiente]",
+        meta: "2021 · Personal Project · Product Designer",
         phases: [
           {
             label: "Concept",
-            text: "[PLACEHOLDER: texto Concept, ~200 palabras, pendiente]",
+            text: "Conceived to resolve the spatial constraints of contemporary living, this folding dining table provides an expansive shape for dining moments while maintaining a compact format when stored. The design narrative draws deep inspiration from traditional rustic harvest tables, known for their utilitarian folding mechanisms and efficient stowage. Rather than relying on conventional ideation sketches, the conceptual phase of this project was shaped through foldable references and technical research.",
             images:  imagePlaceholders()
           },
           {
             label: "Development",
-            text: "[PLACEHOLDER: texto Development, ~200 palabras, pendiente]",
+            text: "Once the functional and dimension references were clear, it was time to design how this table should be. Finally, it was decided to opt for rotating legs that folded on themselves. In an initial proposal, the unfolding system were two legs that unfold from an articulated point, but finally, in order to simplify the number of legs and material, it was reduced to a single arm that opens in a butterfly move. The central column is not aligned with the longitudinal axis of the tabletop, but also describes a diagonal to better distribute the space and efforts. The tabletop is divided into three parts. Two of them fold downwards to reduce the occupied volume.",
             images:  imagePlaceholders()
           },
           {
             label: "Production",
-            text: "[PLACEHOLDER: texto Production (final form), ~200 palabras, pendiente]",
+            text: "Finally, at the conceptual level, the chosen material will be acacia or walnut wood. Also a light wood (like oak) would work well with this design. This is a first concept that should go to production with the corresponding transfer of technical information to the manufacturer. For this reason this is a first version that would surely have slight changes, but the harvest table concept for the living room would remain rooted.",
             images:  imagePlaceholders()
           }
         ]
