@@ -466,21 +466,21 @@
       /* Proyecto: Stand for Pastoret */
       pastoret: {
         title: "Stand for Pastoret",
-        meta: "Año: [pendiente] · Cliente: [pendiente] · Rol: [pendiente]",
+        meta: "2024 · Pastoret · Product Designer",
         phases: [
           {
             label: "Concept",
-            text: "[PLACEHOLDER: texto Concept, ~200 palabras, pendiente]",
+            text: "This project was the Pastoret stand for Alimentaria 2024. Working closely with Art Director Chu Uroz, my role was to translate his initial sketches into fully realized, production-ready designs. Beyond the sketches, this process involved constant communication and several meetings with the brand so we were perfectly aligned.",
             images:  imagePlaceholders()
           },
           {
             label: "Development",
-            text: "[PLACEHOLDER: texto Development, ~200 palabras, pendiente]",
+            text: "The project evolved from image references, mock-ups, a 3D development, a graphic indentity behind all the “scene actors” and the technical documentation necessary to align with collaborators like OnionLab.",
             images:  imagePlaceholders()
           },
           {
             label: "Production",
-            text: "[PLACEHOLDER: texto Production, ~200 palabras, pendiente]",
+            text: "The final stand was a successful design project. It was the only space attaria that challenged the traditional standards, proposing a fresh narrative for the product. The space was conceived as a giant fridge where every new product was showcased as a key element. The star was the new 500g package, featured in what we called ‘The Sistine Chapel’, an immersive 360° space where visitors could experience the entire Pastoret production process.",
             images:  imagePlaceholders()
           }
         ]
@@ -489,21 +489,21 @@
       /* Proyecto: Battery Box at CERN */
       cern: {
         title: "Battery Box at CERN",
-        meta: "Año: [pendiente] · Cliente: [pendiente] · Rol: [pendiente]",
+        meta: "2022 · CERN · Product Designer",
         phases: [
           {
             label: "Concept",
-            text: "[PLACEHOLDER: texto Concept, ~200 palabras, pendiente]",
+            text: "This project came from CERN (Switzerland) to improve battery disposal for their public spaces. At first they sent the picture below saying “this is what we have now, do your best”. This project was very special because I had the pleasure to work closely with my friend and design mate Carla Jörgens. As usually the first steps were about sketching exploration, looking for the best balance of function, usability and aesthetics (and budget).",
             images:  imagePlaceholders()
           },
           {
             label: "Development",
-            text: "[PLACEHOLDER: texto Development, ~200 palabras, pendiente]",
+            text: "While the final result is the tip of the iceberg, our main challenge was designing remotely without site access. We had to rely on non-designers for information, so the key point was creating a highly intuitive product not just for the end user, but for the maintenance staff as well.",
             images:  imagePlaceholders()
           },
           {
             label: "Production",
-            text: "[PLACEHOLDER: texto Production, ~200 palabras, pendiente]",
+            text: "CERN Battery Box was born as a universal solution for all battery types for CERN’s public areas. The interface provides detailed instructions for correct disposal, while the ergonomic door design ensures that maintenance staff can access and manage the interior efficiently using just one hand.",
             images:  imagePlaceholders()
           }
         ]
