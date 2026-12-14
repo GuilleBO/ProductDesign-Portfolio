@@ -535,21 +535,21 @@
       /* Proyecto: Lluerna */
       lluerna: {
         title: "Lluerna",
-        meta: "Año: [pendiente] · Cliente: [pendiente] · Rol: [pendiente]",
+        meta: "2026 · El Perro Verde · Product Designer",
         phases: [
           {
             label: "Concept",
-            text: "[PLACEHOLDER: texto Concept, ~200 palabras, pendiente]",
+            text: "Lluerna was developed as a submission for the InspiredBarcelona x El perro verde design competition. The white wine brand challenged the design and craft community to create three distinct proposals embodying the brand's core identity.Building upon this brief, Lluerna was conceived with a clear initial vision: exploring transparency, layered aesthetics, and color through the interplay of light. However, the concept evolved organically when a secondary idea emerged and merged with the lighting narrative, transforming the piece into a functional table.",
             images:  imagePlaceholders()
           },
           {
             label: "Development",
-            text: "[PLACEHOLDER: texto Development, ~200 palabras, pendiente]",
+            text: "Integrating the dual requirements of illumination and furniture utility, the design direction evolved into a contemporary side table. With this typology defined, the focus shifted to form-finding and exploring how to combine together layers and color through light. Through iterative ideation, the concept centered on using glass plates tinted in the brand's signature color palette, crowned with a partially reflective bulb. The optical effect was designed to project colored reflections on the floor producing a glare-free, ambient glow created to invite introspection and relaxation with a cup of wine.",
             images:  imagePlaceholders()
           },
           {
-            label: "Production",
-            text: "[PLACEHOLDER: texto Production, ~200 palabras, pendiente]",
+            label: "To final form",
+            text: "Finally, at the conceptual level, Lluerna was presented as a light-table that explores the overlapping of layers, transparencies, and textures to transform the atmosphere of a space. By rotating and combining its planes, the light creates new compositions and reflections, inviting you to discover different perspectives of the same object. Each turn is also a tribute to the traditions surrounding wine, reinterpreted through light and movement.",
             images:  imagePlaceholders()
           }
         ]
@@ -558,7 +558,7 @@
       /* Sección: About me (texto simple) */
       about: {
         title: "About me",
-        text: "[PLACEHOLDER: texto About me, pendiente]"
+        text: "Contact info & CV"
       },
 
       /* Proyectos nuevos del grupo Eyewear */
