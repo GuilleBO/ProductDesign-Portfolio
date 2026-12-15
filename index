@@ -573,17 +573,32 @@
           {
             label: "Concept",
             text: "This project came from CERN (Switzerland) to improve battery disposal for their public spaces. At first they sent the picture below saying “this is what we have now, do your best”. This project was very special because I had the pleasure to work closely with my friend and design mate Carla Jörgens. As usually the first steps were about sketching exploration, looking for the best balance of function, usability and aesthetics (and budget).",
-            images: imagePlaceholders()
+            // Rutas de las 3 imágenes de apoyo. "pie" es el pie de foto (pendiente)
+            images: [
+              { src: "ProjectImages/BatteryBox/BatteryBox_Concept_1.jpg", pie: "The client presented this as their starting point for this project. Obviously there a lot to improve." },
+              { src: "ProjectImages/BatteryBox/BatteryBox_Concept_2.jpg", pie: "Some exploration sketches focusing on the form and format." },
+              { src: "ProjectImages/BatteryBox/BatteryBox_Concept_3.jpg", pie: "Exploration sketches regarding some functional features and display design." }
+            ]
           },
           {
             label: "Development",
             text: "While the final result is the tip of the iceberg, our main challenge was designing remotely without site access. We had to rely on non-designers for information, so the key point was creating a highly intuitive product not just for the end user, but for the maintenance staff as well.",
-            images: imagePlaceholders()
+            // Rutas de las 3 imágenes de apoyo. "pie" es el pie de foto (pendiente)
+            images: [
+              { src: "ProjectImages/BatteryBox/BatteryBox_Development_1.jpg", pie: "User experience storyboard to better understand how to interact with this battery box." },
+              { src: "ProjectImages/BatteryBox/BatteryBox_Development_2.png", pie: "First 3D rendering to visualize how the product would divide and separate the different kind of battery waste." },
+              { src: "ProjectImages/BatteryBox/BatteryBox_Development_3.png", pie: "3D rendering to validate the proportions and size compared with a human reference." }
+            ]
           },
           {
             label: "Production",
             text: "CERN Battery Box was born as a universal solution for all battery types for CERN’s public areas. The interface provides detailed instructions for correct disposal, while the ergonomic door design ensures that maintenance staff can access and manage the interior efficiently using just one hand.",
-            images: imagePlaceholders()
+            // Rutas de las 3 imágenes de apoyo. "pie" es el pie de foto (pendiente)
+            images: [
+              { src: "ProjectImages/BatteryBox/BatteryBox_Production_1.jpeg", pie: "Technical drawings ready for production at CERN." },
+              { src: "ProjectImages/BatteryBox/BatteryBox_Production_2.jpeg", pie: "First prototype picture placed on CERN's main hall." },
+              { src: "ProjectImages/BatteryBox/BatteryBox_Production_3.jpeg", pie: "First complete prototype at CERN's workshop." }
+            ]
           }
         ]
       },
