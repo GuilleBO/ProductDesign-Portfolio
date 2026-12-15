@@ -537,20 +537,30 @@
             text: "This project was the Pastoret stand for Alimentaria 2024. Working closely with Art Director Chu Uroz, my role was to translate his initial sketches into fully realized, production-ready designs. Beyond the sketches, this process involved constant communication and several meetings with the brand so we were perfectly aligned.",
             // Rutas de las 3 imágenes de apoyo. "pie" es el pie de foto (pendiente)
             images: [
-              { src: "ProjectImages/Pastoret/Pastoret_Concept_1.jpeg", pie: "[Pie de foto 1 pendiente]" },
-              { src: "ProjectImages/Pastoret/Pastoret_Concept_2.jpeg", pie: "[Pie de foto 2 pendiente]" },
-              { src: "ProjectImages/Pastoret/Pastoret_Concept_3.jpeg", pie: "[Pie de foto 3 pendiente]" }
+              { src: "ProjectImages/Pastoret/Pastoret_Concept_1.jpeg", pie: "First concept sketch of how the stand should look like." },
+              { src: "ProjectImages/Pastoret/Pastoret_Concept_2.jpeg", pie: "First idea from top view of how the all the elements should be placed." },
+              { src: "ProjectImages/Pastoret/Pastoret_Concept_3.jpeg", pie: "A rapid sketch to communicate and understand the main actor of the stand." }
             ]
           },
           {
             label: "Development",
             text: "The project evolved from image references, mock-ups, a 3D development, a graphic indentity behind all the “scene actors” and the technical documentation necessary to align with collaborators like OnionLab.",
-            images: imagePlaceholders()
+            // Rutas de las 3 imágenes de apoyo. "pie" es el pie de foto (pendiente)
+            images: [
+              { src: "ProjectImages/Pastoret/Pastoret_Development_1.jpg", pie: "After a couple of meetings with the client, a first 3D representation was created." },
+              { src: "ProjectImages/Pastoret/Pastoret_Development_2.jpg", pie: "The 3D model and each element was created and validated considering the real space dimensions." },
+              { src: "ProjectImages/Pastoret/Pastoret_Development_3.jpg", pie: "A graphic identity was developed for all the 'scene actors' and the staff outfit." }
+            ]
           },
           {
             label: "Production",
             text: "The final stand was a successful design project. It was the only space attaria that challenged the traditional standards, proposing a fresh narrative for the product. The space was conceived as a giant fridge where every new product was showcased as a key element. The star was the new 500g package, featured in what we called ‘The Sistine Chapel’, an immersive 360° space where visitors could experience the entire Pastoret production process.",
-            images: imagePlaceholders()
+            // Rutas de las 3 imágenes de apoyo. "pie" es el pie de foto (pendiente)
+            images: [
+              { src: "ProjectImages/Pastoret/Pastoret_Production_1.jpg", pie: "All the technical drawigs were developed as a technical dcoumentation ready for production." },
+              { src: "ProjectImages/Pastoret/Pastoret_Production_2.jpeg", pie: "After three days of intensive work, the whole stand was built and installed." },
+              { src: "ProjectImages/Pastoret/Pastoret_Production_3.jpeg", pie: "Standard elements as horizontal refrigerators were were hidden and integrated into the design." }
+            ]
           }
         ]
       },
