@@ -611,17 +611,29 @@
           {
             label: "Concept",
             text: "Conceived to resolve the spatial constraints of contemporary living, this folding dining table provides an expansive shape for dining moments while maintaining a compact format when stored. The design narrative draws deep inspiration from traditional rustic harvest tables, known for their utilitarian folding mechanisms and efficient stowage. Rather than relying on conventional ideation sketches, the conceptual phase of this project was shaped through foldable references and technical research.",
-            images: imagePlaceholders()
+            images: [
+              { src: "ProjectImages/DiningTable/DiningTable_Concept_1.jpg", pie: "The client presented this as their starting point for this project. Obviously there a lot to improve." },
+              { src: "ProjectImages/DiningTable/DiningTable_Concept_2.jpg", pie: "Some exploration sketches focusing on the form and format." },
+              { src: "ProjectImages/DiningTable/DiningTable_Concept_3.jpg", pie: "Exploration sketches regarding some functional features and display design." }
+            ]
           },
           {
             label: "Development",
             text: "Once the functional and dimension references were clear, it was time to design how this table should be. Finally, it was decided to opt for rotating legs that folded on themselves. In an initial proposal, the unfolding system were two legs that unfold from an articulated point, but finally, in order to simplify the number of legs and material, it was reduced to a single arm that opens in a butterfly move. The central column is not aligned with the longitudinal axis of the tabletop, but also describes a diagonal to better distribute the space and efforts. The tabletop is divided into three parts. Two of them fold downwards to reduce the occupied volume.",
-            images: imagePlaceholders()
+            images: [
+              { src: "ProjectImages/DiningTable/DiningTable_Development_1.png", pie: "Initial development sketches focusing on the folding mechanism." },
+              { src: "ProjectImages/DiningTable/DiningTable_Development_2.jpg", pie: "Technical drawings and material considerations." },
+              { src: "ProjectImages/DiningTable/DiningTable_Development_3.jpg", pie: "Functional prototypes and testing results." }
+            ]
           },
           {
-            label: "Production",
+            label: "Final Form",
             text: "Finally, at the conceptual level, the chosen material will be acacia or walnut wood. Also a light wood (like oak) would work well with this design. This is a first concept that should go to production with the corresponding transfer of technical information to the manufacturer. For this reason this is a first version that would surely have slight changes, but the harvest table concept for the living room would remain rooted.",
-            images: imagePlaceholders()
+            images: [
+              { src: "ProjectImages/DiningTable/DiningTable_Production_1.jpg", pie: "Final design renderings showcasing the completed table." },
+              { src: "ProjectImages/DiningTable/DiningTable_Production_2.jpg", pie: "Close-up shots of the materials and construction details." },
+              { src: "ProjectImages/DiningTable/DiningTable_Production_3.jpg", pie: "Photographs of the table in its intended environment." }
+            ]
           }
         ]
       },
@@ -634,17 +646,29 @@
           {
             label: "Concept",
             text: "Lluerna was developed as a submission for the InspiredBarcelona x El perro verde design competition. The white wine brand challenged the design and craft community to create three distinct proposals embodying the brand's core identity. Building upon this brief, Lluerna was conceived with a clear initial vision: exploring transparency, layered aesthetics, and color through the interplay of light. However, the concept evolved organically when a secondary idea emerged and merged with the lighting narrative, transforming the piece into a functional table.",
-            images: imagePlaceholders()
+            images: [
+              { src: "ProjectImages/Lluerna/Lluerna_Concept_1.jpg", pie: "The client presented this as their starting point for this project. Obviously there a lot to improve." },
+              { src: "ProjectImages/Lluerna/Lluerna_Concept_2.jpg", pie: "Some exploration sketches focusing on the form and format." },
+              { src: "ProjectImages/Lluerna/Lluerna_Concept_3.jpg", pie: "Exploration sketches regarding some functional features and display design." }
+            ]
           },
           {
             label: "Development",
             text: "Integrating the dual requirements of illumination and furniture utility, the design direction evolved into a contemporary side table. With this typology defined, the focus shifted to form-finding and exploring how to combine together layers and color through light. Through iterative ideation, the concept centered on using glass plates tinted in the brand's signature color palette, crowned with a partially reflective bulb. The optical effect was designed to project colored reflections on the floor producing a glare-free, ambient glow created to invite introspection and relaxation with a cup of wine.",
-            images: imagePlaceholders()
+            images: [
+              { src: "ProjectImages/Lluerna/Lluerna_Development_1.jpg", pie: "The client presented this as their starting point for this project. Obviously there a lot to improve." },
+              { src: "ProjectImages/Lluerna/Lluerna_Development_2.jpg", pie: "Some exploration sketches focusing on the form and format." },
+              { src: "ProjectImages/Lluerna/Lluerna_Development_3.jpg", pie: "Exploration sketches regarding some functional features and display design." }
+            ]
           },
           {
             label: "To final form",
             text: "Finally, at the conceptual level, Lluerna was presented as a light-table that explores the overlapping of layers, transparencies, and textures to transform the atmosphere of a space. By rotating and combining its planes, the light creates new compositions and reflections, inviting you to discover different perspectives of the same object. Each turn is also a tribute to the traditions surrounding wine, reinterpreted through light and movement.",
-            images: imagePlaceholders()
+            images: [
+              { src: "ProjectImages/Lluerna/Lluerna_Production_1.jpg", pie: "The final design iteration showcasing the integration of light and form." },
+              { src: "ProjectImages/Lluerna/Lluerna_Production_2.jpg", pie: "A close-up view of the reflective bulb and its interaction with the glass layers." },
+              { src: "ProjectImages/Lluerna/Lluerna_Production_3.jpg", pie: "The completed piece in its intended environment, demonstrating the ambient glow." }
+            ]
           }
         ]
       },
