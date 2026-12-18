@@ -489,41 +489,7 @@
 
   <!-- ===== SCRIPT: CONTENIDO Y COMPORTAMIENTO DEL PANEL ===== -->
   <script>
-    /* ===== 1. CONTENIDO DE LAS SECCIONES =====
-       Todos los textos son PLACEHOLDERS marcados hasta recibir los textos finales.
-       Las imágenes son placeholders hasta añadir sus rutas en ProjectImages/. */
-
-    /* Plantilla para proyectos con textos pendientes (mismo formato de 3 fases) */
-    function placeholderProject(title) {
-      const phase = label => ({
-        label,
-        text: `[PLACEHOLDER: texto ${label}, ~200 palabras, pendiente]`,
-        images: imagePlaceholders()
-      });
-      return {
-        title,
-        meta: "Año: [pendiente] · Cliente: [pendiente] · Rol: [pendiente]",
-        phases: [phase("Concept"), phase("Development"), phase("Production")]
-      };
-    }
-
-    /* Devuelve 3 imágenes para una fase. Si la fase tiene "images" con rutas, usa esas;
-       si no, devuelve placeholders de texto. Cada elemento tiene src (ruta, vacía si no hay),
-       pie (pie de foto) y label (texto que se muestra si no hay archivo) */
-    function imagePlaceholders(phase) {
-      if (phase && Array.isArray(phase.images) && phase.images.length === 3) {
-        return phase.images.map(img => ({
-          src: img.src,
-          pie: img.pie,
-          label: img.label || "[Imagen pendiente]"
-        }));
-      }
-      return [1, 2, 3].map(n => ({
-        src: "",
-        pie: `[Pie de foto ${n} pendiente]`,
-        label: `[Imagen ${n} pendiente]`
-      }));
-    }
+    /* ===== 1. CONTENIDO DE LAS SECCIONES ===== */
 
     const SECTIONS = {
 
