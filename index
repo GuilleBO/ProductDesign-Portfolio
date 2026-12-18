@@ -673,16 +673,119 @@
         ]
       },
 
+            /* Proyecto: Desmontual (misma estructura que Product Design) */
+      desmontual: {
+        title: "Desmontual",
+        meta: "Año: [pendiente] · Cliente: [pendiente] · Rol: [pendiente]",
+        phases: [
+          {
+            label: "Concept",
+            text: "[PLACEHOLDER: texto Concept, ~200 palabras, pendiente]",
+            // src vacío: todavía no hay archivo, se muestra el recuadro con "label"
+            images: [
+              { src: "", pie: "[Pie de foto 1 pendiente]", label: "[Imagen 1 pendiente]" },
+              { src: "", pie: "[Pie de foto 2 pendiente]", label: "[Imagen 2 pendiente]" },
+              { src: "", pie: "[Pie de foto 3 pendiente]", label: "[Imagen 3 pendiente]" }
+            ]
+          },
+          {
+            label: "Development",
+            text: "[PLACEHOLDER: texto Development, ~200 palabras, pendiente]",
+            images: [
+              { src: "", pie: "[Pie de foto 1 pendiente]", label: "[Imagen 1 pendiente]" },
+              { src: "", pie: "[Pie de foto 2 pendiente]", label: "[Imagen 2 pendiente]" },
+              { src: "", pie: "[Pie de foto 3 pendiente]", label: "[Imagen 3 pendiente]" }
+            ]
+          },
+          {
+            label: "Production",
+            text: "[PLACEHOLDER: texto Production, ~200 palabras, pendiente]",
+            images: [
+              { src: "", pie: "[Pie de foto 1 pendiente]", label: "[Imagen 1 pendiente]" },
+              { src: "", pie: "[Pie de foto 2 pendiente]", label: "[Imagen 2 pendiente]" },
+              { src: "", pie: "[Pie de foto 3 pendiente]", label: "[Imagen 3 pendiente]" }
+            ]
+          }
+        ]
+      },
+
+            /* Proyecto: Working at Sheriff Cherry (misma estructura que Product Design) */
+      sheriff: {
+        title: "Working at Sheriff & Cherry",
+        meta: "Año: [pendiente] · Cliente: [pendiente] · Rol: [pendiente]",
+        phases: [
+          {
+            label: "Concept",
+            text: "[PLACEHOLDER: texto Concept, ~200 palabras, pendiente]",
+            // src vacío: todavía no hay archivo, se muestra el recuadro con "label"
+            images: [
+              { src: "", pie: "[Pie de foto 1 pendiente]", label: "[Imagen 1 pendiente]" },
+              { src: "", pie: "[Pie de foto 2 pendiente]", label: "[Imagen 2 pendiente]" },
+              { src: "", pie: "[Pie de foto 3 pendiente]", label: "[Imagen 3 pendiente]" }
+            ]
+          },
+          {
+            label: "Development",
+            text: "[PLACEHOLDER: texto Development, ~200 palabras, pendiente]",
+            images: [
+              { src: "", pie: "[Pie de foto 1 pendiente]", label: "[Imagen 1 pendiente]" },
+              { src: "", pie: "[Pie de foto 2 pendiente]", label: "[Imagen 2 pendiente]" },
+              { src: "", pie: "[Pie de foto 3 pendiente]", label: "[Imagen 3 pendiente]" }
+            ]
+          },
+          {
+            label: "Production",
+            text: "[PLACEHOLDER: texto Production, ~200 palabras, pendiente]",
+            images: [
+              { src: "", pie: "[Pie de foto 1 pendiente]", label: "[Imagen 1 pendiente]" },
+              { src: "", pie: "[Pie de foto 2 pendiente]", label: "[Imagen 2 pendiente]" },
+              { src: "", pie: "[Pie de foto 3 pendiente]", label: "[Imagen 3 pendiente]" }
+            ]
+          }
+        ]
+      },
+
+            /* Proyecto: Working at Sheriff Cherry (misma estructura que Product Design) */
+      techno: {
+        title: "Techno 005 - Collab. with Acromatyx",
+        meta: "Año: [pendiente] · Cliente: [pendiente] · Rol: [pendiente]",
+        phases: [
+          {
+            label: "Concept",
+            text: "[PLACEHOLDER: texto Concept, ~200 palabras, pendiente]",
+            // src vacío: todavía no hay archivo, se muestra el recuadro con "label"
+            images: [
+              { src: "", pie: "[Pie de foto 1 pendiente]", label: "[Imagen 1 pendiente]" },
+              { src: "", pie: "[Pie de foto 2 pendiente]", label: "[Imagen 2 pendiente]" },
+              { src: "", pie: "[Pie de foto 3 pendiente]", label: "[Imagen 3 pendiente]" }
+            ]
+          },
+          {
+            label: "Development",
+            text: "[PLACEHOLDER: texto Development, ~200 palabras, pendiente]",
+            images: [
+              { src: "", pie: "[Pie de foto 1 pendiente]", label: "[Imagen 1 pendiente]" },
+              { src: "", pie: "[Pie de foto 2 pendiente]", label: "[Imagen 2 pendiente]" },
+              { src: "", pie: "[Pie de foto 3 pendiente]", label: "[Imagen 3 pendiente]" }
+            ]
+          },
+          {
+            label: "Production",
+            text: "[PLACEHOLDER: texto Production, ~200 palabras, pendiente]",
+            images: [
+              { src: "", pie: "[Pie de foto 1 pendiente]", label: "[Imagen 1 pendiente]" },
+              { src: "", pie: "[Pie de foto 2 pendiente]", label: "[Imagen 2 pendiente]" },
+              { src: "", pie: "[Pie de foto 3 pendiente]", label: "[Imagen 3 pendiente]" }
+            ]
+          }
+        ]
+      },
+
       /* Sección: About me (texto simple) */
       about: {
         title: "About me",
         text: "Contact info & CV"
       },
-
-      /* Proyectos nuevos del grupo Eyewear */
-      desmontual: placeholderProject("Desmontual"),
-      sheriff: placeholderProject("Working at Sheriff & Cherry"),
-      techno: placeholderProject("Techno 005 - Collab. with Acromatyx"),
 
       /* Sección: Contact */
       contact: {
