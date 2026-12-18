@@ -642,34 +642,34 @@
             /* Proyecto: Desmontual (misma estructura que Product Design) */
       desmontual: {
         title: "Desmontual",
-        meta: "Año: [pendiente] · Cliente: [pendiente] · Rol: [pendiente]",
+        meta: "2017 · IED Barcelona & Ulloa óptico · Eyewear Designer",
         phases: [
           {
             label: "Concept",
-            text: "[PLACEHOLDER: texto Concept, ~200 palabras, pendiente]",
+            text: "This project was part of my studies at IED Barcelona in 2017 and my first contact with eyewear design. For this purpose, the competition was set up with the brand Ulloa Óptico. Through its market research, they detected a new gap in the market: the Millennial generation. After several sessions with the Zeiss and Ulloa teams, the concept phase began with sketching sessions, where different possibilities were explored.",
             // src vacío: todavía no hay archivo, se muestra el recuadro con "label"
             images: [
-              { src: "", pie: "[Pie de foto 1 pendiente]"},
-              { src: "", pie: "[Pie de foto 2 pendiente]"},
-              { src: "", pie: "[Pie de foto 3 pendiente]"}
+              { src: "ProjectImages/Desmontual/Desmontual_Concept_1.jpg", pie: "Sketch exploration looking for a modular system that could be easily assembled and disassembled."},
+              { src: "ProjectImages/Desmontual/Desmontual_Concept_2.jpg", pie: "Sketch phase exploring different ways of breaking the symmetry of the frame."},
+              { src: "ProjectImages/Desmontual/Desmontual_Concept_3.jpg", pie: "Sketch definition of a possible final shape and close-up view of the modular joints." }
             ]
           },
           {
             label: "Development",
-            text: "[PLACEHOLDER: texto Development, ~200 palabras, pendiente]",
+            text: "Transitioning from sketches to 3D modeling, this phase established the initial form and functional architecture of the product. The design evolved into a fully modular structure, featuring a hinge mechanism inspired by the Oakley Chainlink and a customizable front wave attached to a minimalist core frame. This stage also defined the signature wave detail that breaks the symmetry. Utilizing 3D printing for rapid prototyping for the first time, the development process gradually shaped the product's distinct identity, leading to its final name: 'Desmontual'.",
             images: [
-              { src: "", pie: "[Pie de foto 1 pendiente]"},
-              { src: "", pie: "[Pie de foto 2 pendiente]"},
-              { src: "", pie: "[Pie de foto 3 pendiente]"}
+              { src: "ProjectImages/Desmontual/Desmontual_Development_1.jpg", pie: "First 3D modelling of each part, like temples and main structure."},
+              { src: "ProjectImages/Desmontual/Desmontual_Development_2.jpg", pie: "First 3D assemblies to understand how the modular system would work."},
+              { src: "ProjectImages/Desmontual/Desmontual_Development_3.jpg", pie: "3D printing was used to prototype the first version of the frame and test the modular system."}
             ]
           },
           {
             label: "Production",
-            text: "[PLACEHOLDER: texto Production, ~200 palabras, pendiente]",
+            text: "The competition recognized two distinct awards: an Online Winner selected by public vote, and a Jury Winner chosen by the teams from Ulloa Óptico, IED, and Zeiss. Desmontual was awarded the Jury Prize for Best Frame Design for the Millennial demographic, recognizing its strong potential for customisation. The awards ceremony was held at the Ulloa Óptico flagship store on Calle Marqués de Urquijo in Madrid.",
             images: [
-              { src: "", pie: "[Pie de foto 1 pendiente]"},
-              { src: "", pie: "[Pie de foto 2 pendiente]"},
-              { src: "", pie: "[Pie de foto 3 pendiente]"}
+              { src: "ProjectImages/Desmontual/Desmontual_Production_1.jpg", pie: "First technical drawings and specifications for production."},
+              { src: "ProjectImages/Desmontual/Desmontual_Production_2.jpg", pie: "Close-up picture taken at Ulloa óptico store during the awards ceremony."},
+              { src: "ProjectImages/Desmontual/Desmontual_Production_3.jpg", pie: "All 4 finalists of the competition picture."}
             ]
           }
         ]
@@ -685,27 +685,27 @@
             text: "[PLACEHOLDER: texto Concept, ~200 palabras, pendiente]",
             // src vacío: todavía no hay archivo, se muestra el recuadro con "label"
             images: [
-              { src: "", pie: "[Pie de foto 1 pendiente]"},
-              { src: "", pie: "[Pie de foto 2 pendiente]"},
-              { src: "", pie: "[Pie de foto 3 pendiente]"}
+              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Concept_1.jpg", pie: "[Pie de foto 1 pendiente]"},
+              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Concept_2.jpg", pie: "[Pie de foto 2 pendiente]"},
+              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Concept_3.jpg", pie: "[Pie de foto 3 pendiente]"}
             ]
           },
           {
             label: "Development",
             text: "[PLACEHOLDER: texto Development, ~200 palabras, pendiente]",
             images: [
-              { src: "", pie: "[Pie de foto 1 pendiente]"},
-              { src: "", pie: "[Pie de foto 2 pendiente]"},
-              { src: "", pie: "[Pie de foto 3 pendiente]"}
+              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Development_1.jpg", pie: "[Pie de foto 1 pendiente]"},
+              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Development_2.jpg", pie: "[Pie de foto 2 pendiente]"},
+              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Development_3.jpg", pie: "[Pie de foto 3 pendiente]"}
             ]
           },
           {
             label: "Production",
             text: "[PLACEHOLDER: texto Production, ~200 palabras, pendiente]",
             images: [
-              { src: "", pie: "[Pie de foto 1 pendiente]"},
-              { src: "", pie: "[Pie de foto 2 pendiente]"},
-              { src: "", pie: "[Pie de foto 3 pendiente]"}
+              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Production_1.jpg", pie: "[Pie de foto 1 pendiente]"},
+              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Production_2.jpg", pie: "[Pie de foto 2 pendiente]"},
+              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Production_3.jpg", pie: "[Pie de foto 3 pendiente]"}
             ]
           }
         ]
@@ -721,27 +721,27 @@
             text: "[PLACEHOLDER: texto Concept, ~200 palabras, pendiente]",
             // src vacío: todavía no hay archivo, se muestra el recuadro con "label"
             images: [
-              { src: "", pie: "[Pie de foto 1 pendiente]" },
-              { src: "", pie: "[Pie de foto 2 pendiente]" },
-              { src: "", pie: "[Pie de foto 3 pendiente]" }
+              { src: "ProjectImages/Acromatyx/Acromatyx_Concept_1.jpg", pie: "[Pie de foto 1 pendiente]" },
+              { src: "ProjectImages/Acromatyx/Acromatyx_Concept_2.jpg", pie: "[Pie de foto 2 pendiente]" },
+              { src: "ProjectImages/Acromatyx/Acromatyx_Concept_3.jpg", pie: "[Pie de foto 3 pendiente]" }
             ]
           },
           {
             label: "Development",
             text: "[PLACEHOLDER: texto Development, ~200 palabras, pendiente]",
             images: [
-              { src: "", pie: "[Pie de foto 1 pendiente]" },
-              { src: "", pie: "[Pie de foto 2 pendiente]" },
-              { src: "", pie: "[Pie de foto 3 pendiente]" }
+              { src: "ProjectImages/Acromatyx/Acromatyx_Development_1.jpg", pie: "[Pie de foto 1 pendiente]" },
+              { src: "ProjectImages/Acromatyx/Acromatyx_Development_2.jpg", pie: "[Pie de foto 2 pendiente]" },
+              { src: "ProjectImages/Acromatyx/Acromatyx_Development_3.jpg", pie: "[Pie de foto 3 pendiente]" }
             ]
           },
           {
             label: "Production",
             text: "[PLACEHOLDER: texto Production, ~200 palabras, pendiente]",
             images: [
-              { src: "", pie: "[Pie de foto 1 pendiente]" },
-              { src: "", pie: "[Pie de foto 2 pendiente]" },
-              { src: "", pie: "[Pie de foto 3 pendiente]" }
+              { src: "ProjectImages/Acromatyx/Acromatyx_Production_1.jpg", pie: "[Pie de foto 1 pendiente]" },
+              { src: "ProjectImages/Acromatyx/Acromatyx_Production_2.jpg", pie: "[Pie de foto 2 pendiente]" },
+              { src: "ProjectImages/Acromatyx/Acromatyx_Production_3.jpg", pie: "[Pie de foto 3 pendiente]" }
             ]
           }
         ]
