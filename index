@@ -489,41 +489,7 @@
 
   <!-- ===== SCRIPT: CONTENIDO Y COMPORTAMIENTO DEL PANEL ===== -->
   <script>
-    /* ===== 1. CONTENIDO DE LAS SECCIONES =====
-       Todos los textos son PLACEHOLDERS marcados hasta recibir los textos finales.
-       Las imágenes son placeholders hasta añadir sus rutas en ProjectImages/. */
-
-    /* Plantilla para proyectos con textos pendientes (mismo formato de 3 fases) */
-    function placeholderProject(title) {
-      const phase = label => ({
-        label,
-        text: `[PLACEHOLDER: texto ${label}, ~200 palabras, pendiente]`,
-        images: imagePlaceholders()
-      });
-      return {
-        title,
-        meta: "Año: [pendiente] · Cliente: [pendiente] · Rol: [pendiente]",
-        phases: [phase("Concept"), phase("Development"), phase("Production")]
-      };
-    }
-
-    /* Devuelve 3 imágenes para una fase. Si la fase tiene "images" con rutas, usa esas;
-       si no, devuelve placeholders de texto. Cada elemento tiene src (ruta, vacía si no hay),
-       pie (pie de foto) y label (texto que se muestra si no hay archivo) */
-    function imagePlaceholders(phase) {
-      if (phase && Array.isArray(phase.images) && phase.images.length === 3) {
-        return phase.images.map(img => ({
-          src: img.src,
-          pie: img.pie,
-          label: img.label || "[Imagen pendiente]"
-        }));
-      }
-      return [1, 2, 3].map(n => ({
-        src: "",
-        pie: `[Pie de foto ${n} pendiente]`,
-        label: `[Imagen ${n} pendiente]`
-      }));
-    }
+    /* ===== 1. CONTENIDO DE LAS SECCIONES ===== */
 
     const SECTIONS = {
 
@@ -673,16 +639,119 @@
         ]
       },
 
+            /* Proyecto: Desmontual (misma estructura que Product Design) */
+      desmontual: {
+        title: "Desmontual",
+        meta: "2017 · IED Barcelona & Ulloa óptico · Eyewear Designer",
+        phases: [
+          {
+            label: "Concept",
+            text: "This project was part of my studies at IED Barcelona in 2017 and my first contact with eyewear design. For this purpose, the competition was set up with the brand Ulloa Óptico. Through its market research, they detected a new gap in the market: the Millennial generation. After several sessions with the Zeiss and Ulloa teams, the concept phase began with sketching sessions, where different possibilities were explored.",
+            // src vacío: todavía no hay archivo, se muestra el recuadro con "label"
+            images: [
+              { src: "ProjectImages/Desmontual/Desmontual_Concept_1.jpg", pie: "Sketch exploration looking for a modular system that could be easily assembled and disassembled."},
+              { src: "ProjectImages/Desmontual/Desmontual_Concept_2.jpg", pie: "Sketch phase exploring different ways of breaking the symmetry of the frame."},
+              { src: "ProjectImages/Desmontual/Desmontual_Concept_3.jpg", pie: "Sketch definition of a possible final shape and close-up view of the modular joints." }
+            ]
+          },
+          {
+            label: "Development",
+            text: "Transitioning from sketches to 3D modeling, this phase established the initial form and functional architecture of the product. The design evolved into a fully modular structure, featuring a hinge mechanism inspired by the Oakley Chainlink and a customizable front wave attached to a minimalist core frame. This stage also defined the signature wave detail that breaks the symmetry. Utilizing 3D printing for rapid prototyping for the first time, the development process gradually shaped the product's distinct identity, leading to its final name: 'Desmontual'.",
+            images: [
+              { src: "ProjectImages/Desmontual/Desmontual_Development_1.jpg", pie: "First 3D modelling of each part, like temples and main structure."},
+              { src: "ProjectImages/Desmontual/Desmontual_Development_2.jpg", pie: "First 3D assemblies to understand how the modular system would work."},
+              { src: "ProjectImages/Desmontual/Desmontual_Development_3.jpg", pie: "3D printing was used to prototype the first version of the frame and test the modular system."}
+            ]
+          },
+          {
+            label: "Production",
+            text: "The competition recognized two distinct awards: an Online Winner selected by public vote, and a Jury Winner chosen by the teams from Ulloa Óptico, IED, and Zeiss. Desmontual was awarded the Jury Prize for Best Frame Design for the Millennial demographic, recognizing its strong potential for customisation. The awards ceremony was held at the Ulloa Óptico flagship store on Calle Marqués de Urquijo in Madrid.",
+            images: [
+              { src: "ProjectImages/Desmontual/Desmontual_Production_1.jpg", pie: "First technical drawings and specifications for production."},
+              { src: "ProjectImages/Desmontual/Desmontual_Production_2.jpg", pie: "Close-up picture taken at Ulloa óptico store during the awards ceremony."},
+              { src: "ProjectImages/Desmontual/Desmontual_Production_3.jpg", pie: "All 4 finalists of the competition picture."}
+            ]
+          }
+        ]
+      },
+
+            /* Proyecto: Working at Sheriff Cherry (misma estructura que Product Design) */
+      sheriff: {
+        title: "Working at Sheriff & Cherry",
+        meta: "2021 · Sheriff & Cherry · Eyewear designer",
+        phases: [
+          {
+            label: "Concept",
+            text: "As an eyewear designer at Sheriff & Cherry, my role involved both creating original collections and reimagining the brand's iconic models. This creative exploration led to a dedicated capsule inspired by history's most notorious pirates. This section outlines the design journey of the three signature frames: 'Avery', 'Bonny', and 'Razin.' Unified by a strong design language, the trio features a distinctive high bridge and a bold silhouette built from 5mm acetate.",
+            // src vacío: todavía no hay archivo, se muestra el recuadro con "label"
+            images: [
+              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Concept_1.jpg", pie: "First sketches understanding que key brand symbols."},
+              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Concept_2.jpg", pie: "Sketching exploration with the high bridge direction confirmed"},
+              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Concept_3.jpg", pie: "More high bridge exploration and inverse engineering of some sourcing references."}
+            ]
+          },
+          {
+            label: "Development",
+            text: "Maintaining the design methodology, the transition from sketches to 3D modeling allowed for the validation and fine-tuning of both style and functional details. Rapid prototyping via 3D printing played a key role throughout, enabling repeated testing of overall dimensions and bridge elevation. Given the distinctive geometry of each frame, calibrating the front width became a defining factor in unifying the aesthetic identity of the series.",
+            images: [
+              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Development_1.jpg", pie: "First Bonny versions pointing on big lenses and very round shapes."},
+              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Development_2.jpg", pie: "First steps for Venezia version. Pointing and reinforcing the straight lines and the high bridge."},
+              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Development_3.jpg", pie: "Small changes looking for the perfect shape for Razin frame."}
+            ]
+          },
+          {
+            label: "Production",
+            text: "Once the designs were finalized and approved, they were handed over to our product developer in Italy, Paolo Seminara. He and his team refined the technical and ergonomic details to engineer the final product. Meanwhile, in Barcelona, we focused on producing social media content. My role centered on creating 3D animations and visualisations, such as the featured render on the cover of this chapter.",
+            images: [
+              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Production_1.jpg", pie: "First rendering to test and visualize the CMF of the capsule."},
+              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Production_2.jpeg", pie: "Once the first samples arrived to the studio, the web rendering had to be replaced by improved versions and studio pictures."},
+              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Production_3.jpeg", pie: "Once the capsule was realeased, the marketing teams reached the singer Rigoberta Bandini as a collaboration during her national tour."}
+            ]
+          }
+        ]
+      },
+
+            /* Proyecto: Working at Sheriff Cherry (misma estructura que Product Design) */
+      techno: {
+        title: "Techno 005 - Collab. with Acromatyx",
+        meta: "2023 · Sh&Ch collab. with Acromatyx · Eyewear designer",
+        phases: [
+          {
+            label: "Concept",
+            text: "Collaborating once again with my former Creative Director Mauro Massarotto, I was tasked with the eyewear design for Acromatyx’s Madrid Fashion week catwalk. The design journey started by recovering and adapting previous sketches and technical drawings to build this new design piece.",
+            // src vacío: todavía no hay archivo, se muestra el recuadro con "label"
+            images: [
+              { src: "ProjectImages/Acromatyx/Acromatyx_Concept_1.jpg", pie: "Previous Sheriff & Cherry concept were used as references" },
+              { src: "ProjectImages/Acromatyx/Acromatyx_Concept_2.jpg", pie: "VAVA Eyewear were considered for one of the main references for the retrofuturistic design" },
+              { src: "ProjectImages/Acromatyx/Acromatyx_Concept_3.jpg", pie: "Celine eyewear was also referenced for the overall aesthetic" }
+            ]
+          },
+          {
+            label: "Development",
+            text: "Techno 005 development was defined by bold lines and a deep black finish. The workflow moved from conceptual paper mock-ups to subtile 3D details only visible in detail or prototyping, allowing us to validate ergonomics before moving into final production.",
+            images: [
+              { src: "ProjectImages/Acromatyx/Acromatyx_Development_1.jpg", pie: "The 3 process started quite soon due to the tight deadline and volumes that needed to be tested." },
+              { src: "ProjectImages/Acromatyx/Acromatyx_Development_2.jpg", pie: "Another way to test was to print the main shapes and use the paper system like the retro 3D goggles." },
+              { src: "ProjectImages/Acromatyx/Acromatyx_Development_3.jpg", pie: "Finally, several shapes and temples were validated with final client." }
+            ]
+          },
+          {
+            label: "Production",
+            text: "The design resulted in a frame with sharp, powerful lines, bringing back a retro-futuristic sports vibe. We balanced this aesthetic with a standard dual-lens construction for easier production. All 20 catwalk models were completed with the ‘Techno 005’ eyewear.",
+            images: [
+              { src: "ProjectImages/Acromatyx/Acromatyx_Production_1.jpg", pie: "The final shape of Techno 005 was the one with the most rectangular shape with a bold silhouette." },
+              { src: "ProjectImages/Acromatyx/Acromatyx_Production_2.jpg", pie: "The final design was produced in Madrid and used for the catwalk." },
+              { src: "ProjectImages/Acromatyx/Acromatyx_Production_3.jpg", pie: "Every model had their own frame, demonstrating the versatility of the design." }
+            ]
+          }
+        ]
+      },
+
       /* Sección: About me (texto simple) */
       about: {
         title: "About me",
         text: "Contact info & CV"
       },
-
-      /* Proyectos nuevos del grupo Eyewear */
-      desmontual: placeholderProject("Desmontual"),
-      sheriff: placeholderProject("Working at Sheriff & Cherry"),
-      techno: placeholderProject("Techno 005 - Collab. with Acromatyx"),
 
       /* Sección: Contact */
       contact: {
@@ -740,7 +809,7 @@
                 aria-label="${escAttr(img.pie)}">
                 ${img.src
                   ? `<img src="${escAttr(img.src)}" alt="${escAttr(img.pie)}" loading="lazy">`
-                  : `<span class="placeholder-box">${img.label}</span>`}
+                  : `<span class="placeholder-box">[Imagen pendiente]</span>`}
               </button>
             `).join("")}
           </div>
@@ -801,7 +870,7 @@
       }
       const ph = document.createElement("div");
       ph.className = "placeholder-box";
-      ph.textContent = img.label || "[Imagen pendiente]";
+      ph.textContent = "[Imagen pendiente]";
       return ph;
     }
 
