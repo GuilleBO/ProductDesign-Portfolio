@@ -520,7 +520,7 @@
           },
           {
             label: "Production",
-            text: "The final stand was a successful design project. It was the only space at alimentaria that challenged the traditional standards, proposing a fresh narrative for the product. The space was conceived as a giant fridge where every new product was showcased as a key element. The star was the new 500g package, featured in what internally we called ‘The Sistine Chapel’, an immersive 360° space where visitors could experience the entire Pastoret production process.",
+            text: "The final stand was a successful design project. It was the only space at Alimentaria that challenged the traditional standards, proposing a fresh narrative for the product. The space was conceived as a giant fridge where every new product was showcased as a key element. The star was the new 500g package, featured in what internally we called ‘The Sistine Chapel’, an immersive 360° space where visitors could experience the entire Pastoret production process.",
             // Rutas de las 3 imágenes de apoyo. "pie" es el pie de foto (pendiente)
             images: [
               { src: "ProjectImages/Pastoret/Pastoret_Production_1.jpg", pie: "All the technical drawigs were developed as a technical dcoumentation ready for production." },
