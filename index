@@ -208,7 +208,7 @@
       margin-bottom: 16px;
     }
 
-    /* Recuadro de texto para imágenes pendientes (se usa en la galería y en el visor) */
+    /* Recuadro de texto para imágenes pendientes (se usa en la galería, el visor y la vista previa) */
     .placeholder-box {
       display: flex;
       align-items: center;
@@ -268,7 +268,46 @@
       opacity: 0.85;
     }
 
-     /* ===== 7. RESPONSIVE: MÓVIL Y TABLET (menos de 800px) ===== */
+    /* ===== 6c. VISTA PREVIA DE PROYECTO (sigue al cursor, a 30px) ===== */
+    /* Posición fija: el JavaScript la coloca junto al cursor. No recibe clics. */
+    .preview {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 320px;
+      z-index: 50;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    /* Clase que muestra la vista previa (la añade el JavaScript) */
+    .preview.is-visible {
+      opacity: 1;
+    }
+
+    /* Contenedor de la portada: proporción 4:3 */
+    .preview__media {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+    }
+
+    /* Foto de la portada, entera y sin recortar */
+    .preview__media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* En móvil no hay cursor, así que la vista previa no se usa */
+    @media (max-width: 800px) {
+      .preview {
+        display: none;
+      }
+    }
+
+    /* ===== 7. RESPONSIVE: MÓVIL Y TABLET (menos de 800px) ===== */
     @media (max-width: 800px) {
       html, body {
         height: auto;
@@ -459,6 +498,9 @@
 
     </nav>
 
+    <!-- ===== VISTA PREVIA: imagen centrada en columnas 2–4 al pasar el ratón por un proyecto ===== -->
+    <div class="preview" id="preview" aria-hidden="true"></div>
+
     <!-- ===== COLUMNAS 2–4: PANEL DESLIZANTE (inicialmente vacío) ===== -->
     <aside class="panel" id="panel" aria-hidden="true" aria-live="polite">
 
@@ -497,6 +539,8 @@
       pastoret: {
         title: "Stand for Pastoret",
         meta: "2024 · Pastoret · Product Designer",
+        // Imagen de portada para la vista previa (ruta, o "" si todavía no hay archivo)
+        cover: "ProjectImages/Pastoret/Pastoret_Cover.jpeg",
         phases: [
           {
             label: "Concept",
@@ -535,6 +579,7 @@
       cern: {
         title: "Battery Box at CERN",
         meta: "2022 · CERN · Product Designer",
+        cover: "ProjectImages/BatteryBox/BatteryBox_Cover.jpg",
         phases: [
           {
             label: "Concept",
@@ -573,6 +618,7 @@
       dining: {
         title: "Dining table concept",
         meta: "2021 · Personal Project · Product Designer",
+        cover: "ProjectImages/DiningTable/DiningTable_Cover.jpg",
         phases: [
           {
             label: "Concept",
@@ -608,6 +654,7 @@
       lluerna: {
         title: "Lluerna",
         meta: "2026 · El Perro Verde · Product Designer",
+        cover: "ProjectImages/Lluerna/Lluerna_Cover.jpg",
         phases: [
           {
             label: "Concept",
@@ -639,18 +686,18 @@
         ]
       },
 
-            /* Proyecto: Desmontual (misma estructura que Product Design) */
+      /* Proyecto: Desmontual (misma estructura que Product Design) */
       desmontual: {
         title: "Desmontual",
         meta: "2017 · IED Barcelona & Ulloa óptico · Eyewear Designer",
+        cover: "ProjectImages/Desmontual/Desmontual_Cover.jpg",
         phases: [
           {
             label: "Concept",
             text: "This project was part of my studies at IED Barcelona in 2017 and my first contact with eyewear design. For this purpose, the competition was set up with the brand Ulloa Óptico. Through its market research, they detected a new gap in the market: the Millennial generation. After several sessions with the Zeiss and Ulloa teams, the concept phase began with sketching sessions, where different possibilities were explored.",
-            // src vacío: todavía no hay archivo, se muestra el recuadro con "label"
             images: [
-              { src: "ProjectImages/Desmontual/Desmontual_Concept_1.jpg", pie: "Sketch exploration looking for a modular system that could be easily assembled and disassembled."},
-              { src: "ProjectImages/Desmontual/Desmontual_Concept_2.jpg", pie: "Sketch phase exploring different ways of breaking the symmetry of the frame."},
+              { src: "ProjectImages/Desmontual/Desmontual_Concept_1.jpg", pie: "Sketch exploration looking for a modular system that could be easily assembled and disassembled." },
+              { src: "ProjectImages/Desmontual/Desmontual_Concept_2.jpg", pie: "Sketch phase exploring different ways of breaking the symmetry of the frame." },
               { src: "ProjectImages/Desmontual/Desmontual_Concept_3.jpg", pie: "Sketch definition of a possible final shape and close-up view of the modular joints." }
             ]
           },
@@ -658,68 +705,68 @@
             label: "Development",
             text: "Transitioning from sketches to 3D modeling, this phase established the initial form and functional architecture of the product. The design evolved into a fully modular structure, featuring a hinge mechanism inspired by the Oakley Chainlink and a customizable front wave attached to a minimalist core frame. This stage also defined the signature wave detail that breaks the symmetry. Utilizing 3D printing for rapid prototyping for the first time, the development process gradually shaped the product's distinct identity, leading to its final name: 'Desmontual'.",
             images: [
-              { src: "ProjectImages/Desmontual/Desmontual_Development_1.jpg", pie: "First 3D modelling of each part, like temples and main structure."},
-              { src: "ProjectImages/Desmontual/Desmontual_Development_2.jpg", pie: "First 3D assemblies to understand how the modular system would work."},
-              { src: "ProjectImages/Desmontual/Desmontual_Development_3.jpg", pie: "3D printing was used to prototype the first version of the frame and test the modular system."}
+              { src: "ProjectImages/Desmontual/Desmontual_Development_1.jpg", pie: "First 3D modelling of each part, like temples and main structure." },
+              { src: "ProjectImages/Desmontual/Desmontual_Development_2.jpg", pie: "First 3D assemblies to understand how the modular system would work." },
+              { src: "ProjectImages/Desmontual/Desmontual_Development_3.jpg", pie: "3D printing was used to prototype the first version of the frame and test the modular system." }
             ]
           },
           {
             label: "Production",
             text: "The competition recognized two distinct awards: an Online Winner selected by public vote, and a Jury Winner chosen by the teams from Ulloa Óptico, IED, and Zeiss. Desmontual was awarded the Jury Prize for Best Frame Design for the Millennial demographic, recognizing its strong potential for customisation. The awards ceremony was held at the Ulloa Óptico flagship store on Calle Marqués de Urquijo in Madrid.",
             images: [
-              { src: "ProjectImages/Desmontual/Desmontual_Production_1.jpg", pie: "First technical drawings and specifications for production."},
-              { src: "ProjectImages/Desmontual/Desmontual_Production_2.jpg", pie: "Close-up picture taken at Ulloa óptico store during the awards ceremony."},
-              { src: "ProjectImages/Desmontual/Desmontual_Production_3.jpg", pie: "All 4 finalists of the competition picture."}
+              { src: "ProjectImages/Desmontual/Desmontual_Production_1.jpg", pie: "First technical drawings and specifications for production." },
+              { src: "ProjectImages/Desmontual/Desmontual_Production_2.jpg", pie: "Close-up picture taken at Ulloa óptico store during the awards ceremony." },
+              { src: "ProjectImages/Desmontual/Desmontual_Production_3.jpg", pie: "All 4 finalists of the competition picture." }
             ]
           }
         ]
       },
 
-            /* Proyecto: Working at Sheriff Cherry (misma estructura que Product Design) */
+      /* Proyecto: Working at Sheriff & Cherry (misma estructura que Product Design) */
       sheriff: {
         title: "Working at Sheriff & Cherry",
         meta: "2021 · Sheriff & Cherry · Eyewear designer",
+        cover: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Cover.jpg",
         phases: [
           {
             label: "Concept",
             text: "As an eyewear designer at Sheriff & Cherry, my role involved both creating original collections and reimagining the brand's iconic models. This creative exploration led to a dedicated capsule inspired by history's most notorious pirates. This section outlines the design journey of the three signature frames: 'Avery', 'Bonny', and 'Razin.' Unified by a strong design language, the trio features a distinctive high bridge and a bold silhouette built from 5mm acetate.",
-            // src vacío: todavía no hay archivo, se muestra el recuadro con "label"
             images: [
-              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Concept_1.jpg", pie: "First sketches understanding que key brand symbols."},
-              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Concept_2.jpg", pie: "Sketching exploration with the high bridge direction confirmed"},
-              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Concept_3.jpg", pie: "More high bridge exploration and inverse engineering of some sourcing references."}
+              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Concept_1.jpg", pie: "First sketches understanding que key brand symbols." },
+              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Concept_2.jpg", pie: "Sketching exploration with the high bridge direction confirmed" },
+              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Concept_3.jpg", pie: "More high bridge exploration and inverse engineering of some sourcing references." }
             ]
           },
           {
             label: "Development",
             text: "Maintaining the design methodology, the transition from sketches to 3D modeling allowed for the validation and fine-tuning of both style and functional details. Rapid prototyping via 3D printing played a key role throughout, enabling repeated testing of overall dimensions and bridge elevation. Given the distinctive geometry of each frame, calibrating the front width became a defining factor in unifying the aesthetic identity of the series.",
             images: [
-              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Development_1.jpg", pie: "First Bonny versions pointing on big lenses and very round shapes."},
-              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Development_2.jpg", pie: "First steps for Venezia version. Pointing and reinforcing the straight lines and the high bridge."},
-              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Development_3.jpg", pie: "Small changes looking for the perfect shape for Razin frame."}
+              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Development_1.jpg", pie: "First Bonny versions pointing on big lenses and very round shapes." },
+              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Development_2.jpg", pie: "First steps for Venezia version. Pointing and reinforcing the straight lines and the high bridge." },
+              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Development_3.jpg", pie: "Small changes looking for the perfect shape for Razin frame." }
             ]
           },
           {
             label: "Production",
             text: "Once the designs were finalized and approved, they were handed over to our product developer in Italy, Paolo Seminara. He and his team refined the technical and ergonomic details to engineer the final product. Meanwhile, in Barcelona, we focused on producing social media content. My role centered on creating 3D animations and visualisations, such as the featured render on the cover of this chapter.",
             images: [
-              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Production_1.jpg", pie: "First rendering to test and visualize the CMF of the capsule."},
-              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Production_2.jpeg", pie: "Once the first samples arrived to the studio, the web rendering had to be replaced by improved versions and studio pictures."},
-              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Production_3.jpeg", pie: "Once the capsule was realeased, the marketing teams reached the singer Rigoberta Bandini as a collaboration during her national tour."}
+              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Production_1.jpg", pie: "First rendering to test and visualize the CMF of the capsule." },
+              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Production_2.jpeg", pie: "Once the first samples arrived to the studio, the web rendering had to be replaced by improved versions and studio pictures." },
+              { src: "ProjectImages/Sheriff&Cherry/Sheriff&Cherry_Production_3.jpeg", pie: "Once the capsule was realeased, the marketing teams reached the singer Rigoberta Bandini as a collaboration during her national tour." }
             ]
           }
         ]
       },
 
-            /* Proyecto: Working at Sheriff Cherry (misma estructura que Product Design) */
+      /* Proyecto: Techno 005 (misma estructura que Product Design) */
       techno: {
         title: "Techno 005 - Collab. with Acromatyx",
         meta: "2023 · Sh&Ch collab. with Acromatyx · Eyewear designer",
+        cover: "ProjectImages/Acromatyx/Acromatyx_Cover.jpg",
         phases: [
           {
             label: "Concept",
             text: "Collaborating once again with my former Creative Director Mauro Massarotto, I was tasked with the eyewear design for Acromatyx’s Madrid Fashion week catwalk. The design journey started by recovering and adapting previous sketches and technical drawings to build this new design piece.",
-            // src vacío: todavía no hay archivo, se muestra el recuadro con "label"
             images: [
               { src: "ProjectImages/Acromatyx/Acromatyx_Concept_1.jpg", pie: "Previous Sheriff & Cherry concept were used as references" },
               { src: "ProjectImages/Acromatyx/Acromatyx_Concept_2.jpg", pie: "VAVA Eyewear were considered for one of the main references for the retrofuturistic design" },
@@ -769,6 +816,7 @@
     const lightboxImage = document.getElementById("lightbox-image");
     const lightboxCaption = document.getElementById("lightbox-caption");
     const lightboxClose = document.getElementById("lightbox-close");
+    const preview = document.getElementById("preview");
 
     /* Escapa comillas y ampersands para usar un texto dentro de un atributo HTML */
     function escAttr(text) {
@@ -826,6 +874,9 @@
     /* ===== 4. ABRIR PANEL (o cambiar de contenido con transición suave) ===== */
     function openPanel(key) {
       const isAlreadyOpen = panel.classList.contains("is-open");
+
+      /* Oculta la vista previa, que no debe verse con el panel abierto */
+      hidePreview();
 
       /* Guarda qué proyecto está abierto, para que la galería sepa de dónde leer las imágenes */
       panelBody.dataset.current = key;
@@ -922,6 +973,84 @@
       } else {
         closePanel();
       }
+    });
+
+    /* ===== 7. VISTA PREVIA DE PROYECTO (sigue al cursor, a 30px) ===== */
+
+    /* Distancia en píxeles entre el cursor y la vista previa */
+    const PREVIEW_OFFSET = 30;
+
+    /* Muestra la portada del proyecto (campo "cover"). No se muestra si el panel está abierto. */
+    function showPreview(key) {
+      const data = SECTIONS[key];
+      if (!data || panel.classList.contains("is-open")) return;
+
+      const media = document.createElement("div");
+      media.className = "preview__media";
+
+      /* Si hay ruta de portada, muestra la foto; si no, el recuadro de pendiente */
+      if (data.cover) {
+        const img = document.createElement("img");
+        img.src = data.cover;
+        img.alt = data.title;
+        media.appendChild(img);
+      } else {
+        const ph = document.createElement("div");
+        ph.className = "placeholder-box";
+        ph.textContent = "[Portada pendiente]";
+        media.appendChild(ph);
+      }
+
+      preview.replaceChildren(media);
+      preview.classList.add("is-visible");
+    }
+
+    /* Oculta la vista previa */
+    function hidePreview() {
+      preview.classList.remove("is-visible");
+    }
+
+    /* Coloca la vista previa a PREVIEW_OFFSET píxeles del punto (x, y).
+       Si no cabe a la derecha o abajo, se coloca a la izquierda o arriba del punto. */
+    function placePreview(x, y) {
+      const w = preview.offsetWidth;
+      const h = preview.offsetHeight;
+
+      let left = x + PREVIEW_OFFSET;
+      let top = y + PREVIEW_OFFSET;
+
+      if (left + w > window.innerWidth) left = x - PREVIEW_OFFSET - w;
+      if (top + h > window.innerHeight) top = y - PREVIEW_OFFSET - h;
+
+      preview.style.left = left + "px";
+      preview.style.top = top + "px";
+    }
+
+    /* Mientras la vista previa esté visible, sigue el movimiento del ratón */
+    document.addEventListener("mousemove", event => {
+      if (preview.classList.contains("is-visible")) {
+        placePreview(event.clientX, event.clientY);
+      }
+    });
+
+    /* Solo los proyectos (no About me) activan la vista previa.
+       Con ratón se usa la posición del cursor; con teclado (focus),
+       se coloca junto al borde derecho del botón. */
+    document.querySelectorAll(".nav__group button").forEach(btn => {
+      btn.addEventListener("mouseenter", event => {
+        showPreview(btn.dataset.section);
+        placePreview(event.clientX, event.clientY);
+      });
+
+      btn.addEventListener("mouseleave", hidePreview);
+
+      btn.addEventListener("focus", () => {
+        showPreview(btn.dataset.section);
+        const rect = btn.getBoundingClientRect();
+        placePreview(rect.right, rect.top);
+      });
+
+      btn.addEventListener("blur", hidePreview);
     });
 
   </script>
