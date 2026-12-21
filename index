@@ -714,34 +714,34 @@
             /* Proyecto: Working at Sheriff Cherry (misma estructura que Product Design) */
       techno: {
         title: "Techno 005 - Collab. with Acromatyx",
-        meta: "Año: [pendiente] · Cliente: [pendiente] · Rol: [pendiente]",
+        meta: "2023 · Sh&Ch collab. with Acromatyx · Eyewear designer",
         phases: [
           {
             label: "Concept",
-            text: "[PLACEHOLDER: texto Concept, ~200 palabras, pendiente]",
+            text: "Collaborating once again with my former Creative Director Mauro Massarotto, I was tasked with the eyewear design for Acromatyx’s Madrid Fashion week catwalk. The design journey started by recovering and adapting previous sketches and technical drawings to build this new design piece.",
             // src vacío: todavía no hay archivo, se muestra el recuadro con "label"
             images: [
-              { src: "ProjectImages/Acromatyx/Acromatyx_Concept_1.jpg", pie: "[Pie de foto 1 pendiente]" },
-              { src: "ProjectImages/Acromatyx/Acromatyx_Concept_2.jpg", pie: "[Pie de foto 2 pendiente]" },
-              { src: "ProjectImages/Acromatyx/Acromatyx_Concept_3.jpg", pie: "[Pie de foto 3 pendiente]" }
+              { src: "ProjectImages/Acromatyx/Acromatyx_Concept_1.jpg", pie: "Previous Sheriff & Cherry concept were used as references" },
+              { src: "ProjectImages/Acromatyx/Acromatyx_Concept_2.jpg", pie: "VAVA Eyewear were considered for one of the main references for the retrofuturistic design" },
+              { src: "ProjectImages/Acromatyx/Acromatyx_Concept_3.jpg", pie: "Celine eyewear was also referenced for the overall aesthetic" }
             ]
           },
           {
             label: "Development",
-            text: "[PLACEHOLDER: texto Development, ~200 palabras, pendiente]",
+            text: "Techno 005 development was defined by bold lines and a deep black finish. The workflow moved from conceptual paper mock-ups to subtile 3D details only visible in detail or prototyping, allowing us to validate ergonomics before moving into final production.",
             images: [
-              { src: "ProjectImages/Acromatyx/Acromatyx_Development_1.jpg", pie: "[Pie de foto 1 pendiente]" },
-              { src: "ProjectImages/Acromatyx/Acromatyx_Development_2.jpg", pie: "[Pie de foto 2 pendiente]" },
-              { src: "ProjectImages/Acromatyx/Acromatyx_Development_3.jpg", pie: "[Pie de foto 3 pendiente]" }
+              { src: "ProjectImages/Acromatyx/Acromatyx_Development_1.jpg", pie: "The 3 process started quite soon due to the tight deadline and volumes that needed to be tested." },
+              { src: "ProjectImages/Acromatyx/Acromatyx_Development_2.jpg", pie: "Another way to test was to print the main shapes and use the paper system like the retro 3D goggles." },
+              { src: "ProjectImages/Acromatyx/Acromatyx_Development_3.jpg", pie: "Finally, several shapes and temples were validated with final client." }
             ]
           },
           {
             label: "Production",
-            text: "[PLACEHOLDER: texto Production, ~200 palabras, pendiente]",
+            text: "The design resulted in a frame with sharp, powerful lines, bringing back a retro-futuristic sports vibe. We balanced this aesthetic with a standard dual-lens construction for easier production. All 20 catwalk models were completed with the ‘Techno 005’ eyewear.",
             images: [
-              { src: "ProjectImages/Acromatyx/Acromatyx_Production_1.jpg", pie: "[Pie de foto 1 pendiente]" },
-              { src: "ProjectImages/Acromatyx/Acromatyx_Production_2.jpg", pie: "[Pie de foto 2 pendiente]" },
-              { src: "ProjectImages/Acromatyx/Acromatyx_Production_3.jpg", pie: "[Pie de foto 3 pendiente]" }
+              { src: "ProjectImages/Acromatyx/Acromatyx_Production_1.jpg", pie: "The final shape of Techno 005 was the one with the most rectangular shape with a bold silhouette." },
+              { src: "ProjectImages/Acromatyx/Acromatyx_Production_2.jpg", pie: "The final design was produced in Madrid and used for the catwalk." },
+              { src: "ProjectImages/Acromatyx/Acromatyx_Production_3.jpg", pie: "Every model had their own frame, demonstrating the versatility of the design." }
             ]
           }
         ]
