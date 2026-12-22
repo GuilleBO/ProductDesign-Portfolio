@@ -685,6 +685,51 @@
       }
     }
 
+    /* ===== 11. AJUSTES DEL CV: perfil junto a la foto y encabezados en mayúscula pequeña ===== */
+
+    /* Fila de foto + texto de perfil, alineados arriba */
+    .cv__intro {
+      display: flex;
+      gap: 32px;
+      align-items: flex-start;
+    }
+
+    /* La foto mantiene su ancho fijo y el texto ocupa el resto */
+    .cv__intro .cv__photo {
+      flex: 0 0 240px;
+      margin-bottom: 0;
+    }
+
+    .cv__intro .cv__text {
+      flex: 1;
+      margin-bottom: 0;
+    }
+
+    /* Encabezados del CV: mismo estilo que las fases (Concept, Development, Production) */
+    .cv__heading {
+      font-size: 12px;
+      font-weight: var(--weight-bold);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--color-text);
+      line-height: 1.3;
+      margin: 36px 0 16px;
+    }
+
+    /* En móvil, la foto se apila encima del texto */
+    @media (max-width: 800px) {
+      .cv__intro {
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .cv__intro .cv__photo {
+        flex: none;
+        width: 100%;
+        max-width: 240px;
+      }
+    }
+
   </style>
 
   </style>
@@ -1230,9 +1275,11 @@
 
           <!-- Columna izquierda: foto, perfil, educación, skills, idiomas, premios y contacto -->
           <div class="cv__profile">
-            <div class="cv__photo">${photoHTML}</div>
-            <h2 class="project__title">${data.title}</h2>
-            <p class="cv__text">${data.profile}</p>
+            <!-- Foto y texto de perfil en la misma fila; se elimina el título "About me" -->
+            <div class="cv__intro">
+              <div class="cv__photo">${photoHTML}</div>
+              <p class="cv__text">${data.profile}</p>
+            </div>
 
             <h3 class="cv__heading">Education</h3>
             <ul class="cv__list">${educationHTML}</ul>
