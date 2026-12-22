@@ -637,6 +637,54 @@
       }
     }
 
+    /* ===== 10. NIVEL DE SKILLS (5 bolitas: rellenas = nivel, solo contorno = resto) ===== */
+
+    /* Lista de skills en dos columnas: nombre a la izquierda, bolitas a la derecha */
+    .cv__skills {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 24px;
+    }
+
+    /* Cada skill: nombre y bolitas en la misma fila */
+    .cv__skill {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: var(--size-s);
+      font-weight: var(--weight-medium);
+    }
+
+    /* Contenedor de las 5 bolitas */
+    .cv__dots {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    /* Bolita base: solo contorno */
+    .cv__dot {
+      display: block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid var(--color-text);
+    }
+
+    /* Bolita de nivel alcanzado: rellena */
+    .cv__dot.is-on {
+      background: var(--color-text);
+    }
+
+    /* En móvil, la lista pasa a una columna para que quepa el nombre y las bolitas */
+    @media (max-width: 800px) {
+      .cv__skills {
+        grid-template-columns: 1fr;
+      }
+    }
+
   </style>
 
   </style>
@@ -1008,8 +1056,16 @@
           { title: "Tokio School", detail: "Game Designer course" }
         ],
 
-        /* Skills de diseño y herramientas de IA */
-        skills: ["Sketch", "Adobe Suite", "Rhinoceros", "SolidWorks", "Blender", "Unity", "AI tools"],
+        /* Skills de diseño con nivel de 0 a 5 (número de bolitas rellenas) */
+        skills: [
+          { name: "Sketch", level: 4 },
+          { name: "Adobe suite", level: 4 },
+          { name: "Rhinoceros", level: 4 },
+          { name: "SolidWorks", level: 3 },
+          { name: "Blender", level: 4 },
+          { name: "Unity", level: 2 },
+          { name: "AI tools", level: 2 }
+        ],
 
         /* Idiomas */
         languages: ["Spanish & Catalan: native", "English: Professional"],
@@ -1123,6 +1179,13 @@
       return String(text).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
     }
 
+    /* ===== 2a. BOLITAS DE NIVEL: 5 círculos, los primeros "level" rellenos y el resto solo con contorno ===== */
+    function dotsHTML(level) {
+      return Array.from({ length: 5 }, (_, i) =>
+        `<span class="cv__dot${i < level ? " is-on" : ""}"></span>`
+      ).join("");
+    }
+
     /* ===== 2b. GENERAR HTML DEL CV (About me): perfil a la izquierda, experiencia con scroll propio a la derecha ===== */
     function buildCV(data) {
       const info = data.contactInfo;
@@ -1137,7 +1200,13 @@
         .map(item => `<li><strong>${item.title}</strong><span>${item.detail}</span></li>`)
         .join("");
 
-      const skillsHTML = data.skills.map(skill => `<li>${skill}</li>`).join("");
+      /* Cada skill: nombre y sus 5 bolitas, con el nivel como texto para lectores de pantalla */
+      const skillsHTML = data.skills.map(skill => `
+        <li class="cv__skill">
+          <span>${skill.name}</span>
+          <span class="cv__dots" role="img" aria-label="${skill.level} de 5">${dotsHTML(skill.level)}</span>
+        </li>
+      `).join("");
       const languagesHTML = data.languages.map(lang => `<li>${lang}</li>`).join("");
 
       const awardsHTML = data.awards
@@ -1169,7 +1238,7 @@
             <ul class="cv__list">${educationHTML}</ul>
 
             <h3 class="cv__heading">Skills</h3>
-            <ul class="cv__tags">${skillsHTML}</ul>
+            <ul class="cv__skills">${skillsHTML}</ul>
 
             <h3 class="cv__heading">Languages</h3>
             <ul class="cv__tags">${languagesHTML}</ul>
