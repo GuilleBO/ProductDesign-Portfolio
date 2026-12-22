@@ -464,6 +464,181 @@
       color: var(--color-text);
     }
 
+    /* ===== 9. CV EN "ABOUT ME" (dos partes: perfil a la izquierda y experiencia con scroll propio a la derecha) ===== */
+
+    /* El contenedor del panel no se desplaza: cada columna del CV tiene su propio scroll */
+    .panel__scroll:has(.cv) {
+      overflow: hidden;
+      padding: 48px 0 32px 56px;
+    }
+
+    /* Retícula interna del CV: dos partes iguales */
+    .cv {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: 100%;
+    }
+
+    /* Columna izquierda: perfil, con scroll propio por si no cabe */
+    .cv__profile {
+      height: 100%;
+      overflow-y: auto;
+      padding: 0 40px 32px 0;
+    }
+
+    /* Columna derecha: experiencia con scroll independiente, separada por una línea fina */
+    .cv__experience {
+      height: 100%;
+      overflow-y: auto;
+      padding: 0 56px 32px 40px;
+      border-left: 1px solid #DDDDDD;
+    }
+
+    /* Foto de perfil: proporción 4:5 */
+    .cv__photo {
+      width: 100%;
+      max-width: 240px;
+      aspect-ratio: 4 / 5;
+      margin-bottom: 24px;
+      background: #EBEBEB;
+    }
+
+    .cv__photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cv__photo .placeholder-box {
+      height: 100%;
+    }
+
+    /* Texto de perfil */
+    .cv__text {
+      max-width: 62ch;
+      color: #333333;
+      margin-bottom: 8px;
+    }
+
+    /* Títulos de cada bloque del perfil (Education, Skills, Languages...) */
+    .cv__heading {
+      font-size: var(--size-m);
+      font-weight: var(--weight-bold);
+      line-height: 1.3;
+      margin: 36px 0 12px;
+    }
+
+    /* Listas con título y detalle (educación y premios) */
+    .cv__list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cv__list li {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cv__list strong {
+      font-weight: var(--weight-medium);
+    }
+
+    .cv__list span {
+      color: #555555;
+      font-size: var(--size-s);
+    }
+
+    /* Lista en línea (skills y idiomas) */
+    .cv__tags {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+    }
+
+    .cv__tags li {
+      font-size: var(--size-s);
+      font-weight: var(--weight-medium);
+    }
+
+    /* Contacto al final de la columna izquierda */
+    .cv__contact {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cv__contact a {
+      width: fit-content;
+      color: var(--color-text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--color-text);
+    }
+
+    /* Línea de tiempo de la experiencia */
+    .cv__timeline {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .cv__date {
+      font-size: 15px;
+      color: #666666;
+      letter-spacing: 0.04em;
+    }
+
+    .cv__role {
+      font-size: var(--size-m);
+      font-weight: var(--weight-bold);
+      line-height: 1.2;
+      margin: 4px 0;
+    }
+
+    .cv__company {
+      font-weight: var(--weight-medium);
+      margin-bottom: 6px;
+    }
+
+    .cv__desc {
+      max-width: 60ch;
+      color: #333333;
+    }
+
+    /* ===== 9b. CV EN MÓVIL: una sola columna, sin scroll interno ===== */
+    @media (max-width: 800px) {
+      .panel__scroll:has(.cv) {
+        overflow-y: auto;
+        padding: 72px 24px 48px;
+      }
+
+      .cv {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+
+      .cv__profile,
+      .cv__experience {
+        height: auto;
+        overflow: visible;
+        padding: 0;
+      }
+
+      /* La experiencia pasa debajo del perfil, separada por una línea horizontal */
+      .cv__experience {
+        border-left: 0;
+        border-top: 1px solid #DDDDDD;
+        margin-top: 40px;
+        padding-top: 32px;
+      }
+    }
+
+  </style>
+
   </style>
 </head>
 
@@ -506,8 +681,8 @@
        <!-- Texto informativo (no es un botón): indica que hay más proyectos en preparación -->
       <p class="nav__note">More projects coming...</p>
 
-      <!-- Bloque inferior: About me clicable -->
-      <button type="button" class="nav__contact" data-section="contact">About me</button>
+      <!-- Botón inferior "About me": abre el CV (sección "about") -->
+      <button type="button" class="nav__contact" data-section="about">About me</button>
 
     </nav>
 
@@ -807,10 +982,122 @@
         ]
       },
 
-      /* Sección: About me (texto simple) */
+      /* Sección: About me → CV en dos partes (perfil a la izquierda, experiencia con scroll propio a la derecha) */
       about: {
         title: "About me",
-        text: "Contact info & CV"
+        cv: true,
+
+        /* Foto de perfil: ruta de la imagen, o "" para mostrar el recuadro "[Foto pendiente]" */
+        photo: "",
+
+        /* Texto de perfil (tomado del PDF) */
+        profile: "Product Designer based in Barcelona. I like to combine innovation with a conceptual approach to design. Driven by technology and art, I focus on creating products with soul that improve the user experience to our daily routines.",
+
+        /* Datos de contacto, al final de la columna izquierda */
+        contactInfo: {
+          email: "guillebeltran.pd@gmail.com",
+          phone: "+34 687 44 89 88",
+          tel: "+34687448988"
+        },
+
+        /* Educación: título de la institución y detalle */
+        education: [
+          { title: "Universitat Jaume I", detail: "1st & 2nd years of Industrial Design" },
+          { title: "IED Barcelona", detail: "Product design graduate" },
+          { title: "Fusion Point (ESADE Sant Cugat)", detail: "Challenge Based Innovation at CERN" },
+          { title: "Tokio School", detail: "Game Designer course" }
+        ],
+
+        /* Skills de diseño y herramientas de IA */
+        skills: ["Sketch", "Adobe Suite", "Rhinoceros", "SolidWorks", "Blender", "Unity", "AI tools"],
+
+        /* Idiomas */
+        languages: ["Spanish & Catalan: native", "English: Professional"],
+
+        /* Premios y concursos */
+        awards: [
+          { title: "La gafa más millennial", detail: "Best design award · Sep 2017" },
+          { title: "Hack the Hospital", detail: "Finalist: Nuvo · May 2021" },
+          { title: "Mental Health Hackathon", detail: "Best design award · Dec 2018" },
+          { title: "UNICEF Imparables 2030", detail: "Special mention: Sagu · Nov 2021" },
+          { title: "Climathon", detail: "Best business plan · Dec 2019" }
+        ],
+
+        /* Experiencia laboral, de la más reciente a la más antigua */
+        experience: [
+          {
+            dates: "Feb 2026 – Oct 2026",
+            role: "Product Designer",
+            company: "Kave Home",
+            desc: "Design and expand product collections from scratch based on market needs, trends and company philosophy. Adapt and create new flows and work structure to improve the team’s project follow-up."
+          },
+          {
+            dates: "Oct 2024 – Feb 2026",
+            role: "3D Developer",
+            company: "Kave Home",
+            desc: "Develop and maintain the customisable product configurators."
+          },
+          {
+            dates: "Mar 2024 – Jun 2024",
+            role: "Teacher of Technical Drawing I",
+            company: "IED Barcelona · Freelance",
+            desc: "Teacher of Technical Drawing I for first-year Product Design students."
+          },
+          {
+            dates: "Dec 2023 – Jan 2024",
+            role: "Eyewear Designer",
+            company: "Sheriff & Cherry · Freelance",
+            desc: "Design of eyewear pieces for Acromatyx’s catwalk at Madrid Fashion Week, in collaboration with Sheriff & Cherry."
+          },
+          {
+            dates: "Nov 2023 – Mar 2024",
+            role: "3D Designer",
+            company: "Pastoret · Freelance",
+            desc: "Design and production of the technical stand documentation for Alimentaria 2024. Collaboration with Chu Uroz."
+          },
+          {
+            dates: "Aug 2023",
+            role: "3D Designer",
+            company: "Ricardo Bofill · Freelance",
+            desc: "3D design and visualization of VIP spaces for an innovative stadium and luxury resorts in KSA, in collaboration with Chu Uroz."
+          },
+          {
+            dates: "May 2023 – Jul 2023",
+            role: "Technical Office",
+            company: "Oxido Studio · Freelance",
+            desc: "Technical drawings production and supplier research and management."
+          },
+          {
+            dates: "Sep 2022 – Nov 2023",
+            role: "Design Coach",
+            company: "ESADE · Freelance",
+            desc: "Mentored students on low-fidelity prototyping strategies and problem-solving during the MBA Creativity Course."
+          },
+          {
+            dates: "Apr 2020 – Sep 2022",
+            role: "3D Designer",
+            company: "La Fura dels Baus · Freelance",
+            desc: "Design and development of costume parts for La Forza del Destino and Faust, produced by Chu Uroz."
+          },
+          {
+            dates: "Jan 2020 – Jan 2022",
+            role: "Eyewear Designer",
+            company: "Sheriff & Cherry",
+            desc: "End-to-end development of new collections and 3D content generation for social media."
+          },
+          {
+            dates: "Sep 2019 – Nov 2019",
+            role: "Designer",
+            company: "Andreu Carulla studio",
+            desc: "Design solutions and development for the art piece ‘El bosque de Andreu Carulla’, sponsored by Cervezas Alhambra."
+          },
+          {
+            dates: "Apr 2019 – May 2019",
+            role: "Industrial Designer Internship",
+            company: "Jordi Milà studio",
+            desc: "3D modeling and design development for automotive parts and diverse industrial design projects."
+          }
+        ]
       },
 
       /* Sección: Contact */
@@ -836,6 +1123,77 @@
       return String(text).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
     }
 
+    /* ===== 2b. GENERAR HTML DEL CV (About me): perfil a la izquierda, experiencia con scroll propio a la derecha ===== */
+    function buildCV(data) {
+      const info = data.contactInfo;
+
+      /* Foto: ruta real si existe; si no, recuadro de pendiente */
+      const photoHTML = data.photo
+        ? `<img src="${escAttr(data.photo)}" alt="Guillermo Beltrán">`
+        : `<span class="placeholder-box">[Foto pendiente]</span>`;
+
+      /* Listas de la columna izquierda */
+      const educationHTML = data.education
+        .map(item => `<li><strong>${item.title}</strong><span>${item.detail}</span></li>`)
+        .join("");
+
+      const skillsHTML = data.skills.map(skill => `<li>${skill}</li>`).join("");
+      const languagesHTML = data.languages.map(lang => `<li>${lang}</li>`).join("");
+
+      const awardsHTML = data.awards
+        .map(item => `<li><strong>${item.title}</strong><span>${item.detail}</span></li>`)
+        .join("");
+
+      /* Lista de experiencia de la columna derecha */
+      const experienceHTML = data.experience
+        .map(job => `
+          <li class="cv__job">
+            <p class="cv__date">${job.dates}</p>
+            <h4 class="cv__role">${job.role}</h4>
+            <p class="cv__company">${job.company}</p>
+            <p class="cv__desc">${job.desc}</p>
+          </li>
+        `)
+        .join("");
+
+      return `
+        <div class="cv">
+
+          <!-- Columna izquierda: foto, perfil, educación, skills, idiomas, premios y contacto -->
+          <div class="cv__profile">
+            <div class="cv__photo">${photoHTML}</div>
+            <h2 class="project__title">${data.title}</h2>
+            <p class="cv__text">${data.profile}</p>
+
+            <h3 class="cv__heading">Education</h3>
+            <ul class="cv__list">${educationHTML}</ul>
+
+            <h3 class="cv__heading">Skills</h3>
+            <ul class="cv__tags">${skillsHTML}</ul>
+
+            <h3 class="cv__heading">Languages</h3>
+            <ul class="cv__tags">${languagesHTML}</ul>
+
+            <h3 class="cv__heading">Awards &amp; contests</h3>
+            <ul class="cv__list">${awardsHTML}</ul>
+
+            <h3 class="cv__heading">Contact</h3>
+            <div class="cv__contact">
+              <a href="mailto:${info.email}">${info.email}</a>
+              <a href="tel:${info.tel}">${info.phone}</a>
+            </div>
+          </div>
+
+          <!-- Columna derecha: experiencia en orden cronológico inverso, con scroll independiente -->
+          <div class="cv__experience">
+            <h3 class="cv__heading">Experience</h3>
+            <ul class="cv__timeline">${experienceHTML}</ul>
+          </div>
+
+        </div>
+      `;
+    }
+
     /* ===== 3. GENERAR HTML DEL CONTENIDO DE UNA SECCIÓN ===== */
     function buildContent(key) {
       const data = SECTIONS[key];
@@ -848,14 +1206,9 @@
         `;
       }
 
-      /* Sección de contacto: email y teléfono */
-      if (data.contact) {
-        return `
-          <ul class="contact__list">
-            <li><a href="mailto:guillebeltran.pd@gmail.com">guillebeltran.pd@gmail.com</a></li>
-            <li><a href="tel:+34687448988">+34 687 44 89 88</a></li>
-          </ul>
-        `;
+      /* Sección About me: CV en dos partes */
+      if (data.cv) {
+        return buildCV(data);
       }
 
       /* Proyecto: ficha técnica + 3 fases, cada fase con una galería de 3 imágenes */
