@@ -19,7 +19,7 @@
 
     /* ===== 1b. ESCALA TIPOGRÁFICA DEL PROYECTO ===== */
     :root {
-      --size-s: 18px;   /* Tamaño S */
+      --size-s: 16px;   /* Tamaño S */
       --size-m: 25px;   /* Tamaño M */
       --size-l: 45px;   /* Tamaño L */
 
@@ -730,6 +730,55 @@
       }
     }
 
+    /* ===== 12. EDUCATION JUNTO A LA FOTO: título y lista en la misma columna ===== */
+
+    /* La columna de Education ocupa el espacio que queda a la derecha de la foto */
+    .cv__intro .cv__edu {
+      flex: 1;
+    }
+
+    /* Quita el margen superior del título para que quede alineado con el borde superior de la foto */
+    .cv__edu .cv__heading {
+      margin-top: 0;
+    }
+
+    /* ===== 13. EXPERIENCIA ALINEADA ARRIBA: mismo borde superior que la foto y Education ===== */
+
+    /* Quita el margen superior del título "Experience" para que quede a la altura de la foto y de Education */
+    .cv__experience .cv__heading {
+      margin-top: 0;
+    }
+
+    /* ===== 14. FOTO DE CV: más pequeña y con la misma altura que el bloque Education ===== */
+
+    /* La fila ya no centra ni recorta: cada columna se estira hasta la altura de la más alta */
+    .cv__intro {
+      align-items: stretch;
+    }
+
+    /* Ancho reducido. Cambia 180px por el valor que prefieras */
+    .cv__intro .cv__photo {
+      flex: 0 0 220px;
+      aspect-ratio: auto;   /* Quita la proporción 4:5: la altura la marca la fila */
+      height: auto;         /* Se estira hasta el borde inferior de Education */
+    }
+
+    /* El recuadro de pendiente y la imagen ocupan toda la altura de la foto */
+    .cv__intro .cv__photo .placeholder-box,
+    .cv__intro .cv__photo img {
+      height: 100%;
+    }
+
+    /* En móvil la foto va apilada: vuelve a su proporción 4:5 y ocupa el ancho disponible */
+    @media (max-width: 800px) {
+      .cv__intro .cv__photo {
+        flex: none;
+        width: 100%;
+        max-width: 240px;
+        aspect-ratio: 4 / 5;
+      }
+    }
+
   </style>
 
   </style>
@@ -1276,13 +1325,14 @@
           <!-- Columna izquierda: foto, perfil, educación, skills, idiomas, premios y contacto -->
           <div class="cv__profile">
             <!-- Foto y texto de perfil en la misma fila; se elimina el título "About me" -->
+            <!-- Foto y Education en la misma fila; el título y la lista de Education van agrupados en una columna -->
             <div class="cv__intro">
               <div class="cv__photo">${photoHTML}</div>
-              <p class="cv__text">${data.profile}</p>
+              <div class="cv__edu">
+                <h3 class="cv__heading">Education</h3>
+                <ul class="cv__list">${educationHTML}</ul>
+              </div>
             </div>
-
-            <h3 class="cv__heading">Education</h3>
-            <ul class="cv__list">${educationHTML}</ul>
 
             <h3 class="cv__heading">Skills</h3>
             <ul class="cv__skills">${skillsHTML}</ul>
