@@ -779,6 +779,15 @@
       }
     }
 
+    /* ===== 15. PREMIOS EN DOS COLUMNAS ===== */
+
+    /* Modificador: la lista de premios pasa a una cuadrícula de 2 columnas iguales */
+    .cv__list.cv__list--two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 24px;
+    }
+    
   </style>
 
   </style>
@@ -1158,19 +1167,19 @@
           { name: "SolidWorks", level: 3 },
           { name: "Blender", level: 4 },
           { name: "Unity", level: 2 },
-          { name: "AI tools", level: 3 }
+          { name: "Gemini/Vertex AI", level: 3 }
         ],
 
         /* Idiomas */
-        languages: ["Spanish & Catalan: native", "English: Professional"],
+        languages: ["Spanish & Catalan: Native", "English: C1"],
 
         /* Premios y concursos */
         awards: [
-          { title: "La gafa más millennial", detail: "Best design award · Sep 2017" },
-          { title: "Hack the Hospital", detail: "Finalist: Nuvo · May 2021" },
-          { title: "Mental Health Hackathon", detail: "Best design award · Dec 2018" },
           { title: "UNICEF Imparables 2030", detail: "Special mention: Sagu · Nov 2021" },
-          { title: "Climathon", detail: "Best business plan · Dec 2019" }
+          { title: "Hack the Hospital", detail: "Finalist: Nuvo · May 2021" },
+          { title: "Climathon", detail: "Best business plan · Dec 2019" },
+          { title: "Mental Health Hackathon", detail: "Best design award · Dec 2018" },
+          { title: "La gafa más millennial", detail: "Best design award · Sep 2017" }
         ],
 
         /* Experiencia laboral, de la más reciente a la más antigua */
@@ -1341,7 +1350,7 @@
             <ul class="cv__tags">${languagesHTML}</ul>
 
             <h3 class="cv__heading">Awards &amp; contests</h3>
-            <ul class="cv__list">${awardsHTML}</ul>
+            <ul class="cv__list cv__list--two">${awardsHTML}</ul>
 
             <h3 class="cv__heading">Contact</h3>
             <div class="cv__contact">
